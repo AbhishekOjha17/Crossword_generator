@@ -5,9 +5,8 @@ from decimal import Decimal
 import os, time, urllib.error, argparse
 BASE="https://openrouter.ai/api/v1/"
 FREE=("z-ai/glm-5.3:free","nvidia/nemotron-3.5-super-vl:free","liquid/lfm-3-1.7b:free","google/gemma-4-31b-it:free")
-def get_key(path=ROOT/".env"):
+def _read_key(name, path):
     """Parse only one named value. Do not expand variables or execute shell text."""
-    name="OPENROUTER_API_KEY"
     if path.is_file():
         for line in path.read_text(encoding="utf-8-sig").splitlines():
             k,sep,v=line.strip().partition("=")
@@ -15,6 +14,13 @@ def get_key(path=ROOT/".env"):
                 value=v.strip().strip(chr(34)+chr(39)).strip()
                 if value: return value
     return os.environ.get(name,"").strip()
+
+def get_key(path=ROOT/".env"):
+    return _read_key("OPENROUTER_API_KEY", path)
+
+def get_grok_key(path=ROOT/".env"):
+    """Direct xAI credential. Never use as an OpenRouter fallback."""
+    return _read_key("GROK_API_KEY", path)
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*args): return None
@@ -73,6 +79,10 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--trial",action="store_true")
     parser.add_argument("--models",nargs="+",choices=FREE,default=list(FREE[:2]))
+    parser.add_argument("--check-grok",action="store_true",help="Check key presence locally without any API request")
     args=parser.parse_args()
+    if args.check_grok:
+        print("GROK_API_KEY is set" if get_grok_key() else "GROK_API_KEY is empty")
+        raise SystemExit(0)
     run(args.models,args.trial)
 

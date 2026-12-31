@@ -24,3 +24,13 @@ class Adapters(TestCase):
         self.assertEqual(recover('{"picks":["General Rocha","Rio","Invisible"]}',text),["ROCHA"])
         self.assertEqual(recover('{"picks":["Not Visible"]}',text),[])
 
+
+    def test_provider_keys_are_isolated(self):
+        with TemporaryDirectory() as folder, mock.patch.dict("os.environ",{"GROK_API_KEY":"","OPENROUTER_API_KEY":""}):
+            path=Path(folder)/".env"
+            path.write_text("GROK_API_KEY=example-grok",encoding="utf8")
+            self.assertEqual(hosted.get_grok_key(path),"example-grok")
+            self.assertFalse(hosted.get_key(path))
+            path.write_text("OPENROUTER_API_KEY=example-router",encoding="utf8")
+            self.assertFalse(hosted.get_grok_key(path))
+            self.assertEqual(hosted.get_key(path),"example-router")
