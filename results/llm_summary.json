@@ -1,0 +1,212 @@
+{
+  "overlap": [
+    {
+      "common": [
+        "RIGA"
+      ],
+      "id": "FBIS4-67721",
+      "jaccard": 0.3333333333333333,
+      "union": 3,
+      "view": "lead"
+    },
+    {
+      "common": [
+        "KADENA"
+      ],
+      "id": "FBIS4-4674",
+      "jaccard": 0.25,
+      "union": 4,
+      "view": "lead"
+    },
+    {
+      "common": [
+        "AYACUCHO"
+      ],
+      "id": "AP880816-0234",
+      "jaccard": 0.3333333333333333,
+      "union": 3,
+      "view": "lead"
+    },
+    {
+      "common": [
+        "VANEDOE"
+      ],
+      "id": "AP880902-0062",
+      "jaccard": 0.3333333333333333,
+      "union": 3,
+      "view": "lead"
+    },
+    {
+      "common": [
+        "LEXINGTON"
+      ],
+      "id": "LA103089-0070",
+      "jaccard": 0.25,
+      "union": 4,
+      "view": "lead"
+    },
+    {
+      "common": [],
+      "id": "AP901010-0036",
+      "jaccard": 0.0,
+      "union": 1,
+      "view": "lead"
+    },
+    {
+      "common": [
+        "RIGA"
+      ],
+      "id": "FBIS4-67721",
+      "jaccard": 0.25,
+      "union": 4,
+      "view": "skim"
+    },
+    {
+      "common": [
+        "KADENA",
+        "TOKYO"
+      ],
+      "id": "FBIS4-4674",
+      "jaccard": 0.6666666666666666,
+      "union": 3,
+      "view": "skim"
+    },
+    {
+      "common": [],
+      "id": "AP880816-0234",
+      "jaccard": 0.0,
+      "union": 3,
+      "view": "skim"
+    },
+    {
+      "common": [],
+      "id": "AP880902-0062",
+      "jaccard": 0.0,
+      "union": 2,
+      "view": "skim"
+    },
+    {
+      "common": [
+        "LEXINGTON",
+        "PENSACOLA"
+      ],
+      "id": "LA103089-0070",
+      "jaccard": 0.5,
+      "union": 4,
+      "view": "skim"
+    },
+    {
+      "common": [],
+      "id": "AP901010-0036",
+      "jaccard": 0.0,
+      "union": 0,
+      "view": "skim"
+    },
+    {
+      "common": [],
+      "id": "FBIS4-67721",
+      "jaccard": 0.0,
+      "union": 4,
+      "view": "full"
+    },
+    {
+      "common": [
+        "KADENA"
+      ],
+      "id": "FBIS4-4674",
+      "jaccard": 0.25,
+      "union": 4,
+      "view": "full"
+    },
+    {
+      "common": [],
+      "id": "AP880816-0234",
+      "jaccard": 0.0,
+      "union": 3,
+      "view": "full"
+    },
+    {
+      "common": [
+        "MISAWA",
+        "VANEDOE"
+      ],
+      "id": "AP880902-0062",
+      "jaccard": 1.0,
+      "union": 2,
+      "view": "full"
+    },
+    {
+      "common": [
+        "LEXINGTON",
+        "PENSACOLA"
+      ],
+      "id": "LA103089-0070",
+      "jaccard": 0.6666666666666666,
+      "union": 3,
+      "view": "full"
+    },
+    {
+      "common": [],
+      "id": "AP901010-0036",
+      "jaccard": 0.0,
+      "union": 2,
+      "view": "full"
+    }
+  ],
+  "summary": [
+    {
+      "hits": 5,
+      "median_seconds": 6.67,
+      "missing": 3,
+      "model": "gemma3:4b",
+      "n": 6,
+      "slots": 18,
+      "view": "lead"
+    },
+    {
+      "hits": 4,
+      "median_seconds": 8.16,
+      "missing": 4,
+      "model": "gemma3:4b",
+      "n": 6,
+      "slots": 18,
+      "view": "skim"
+    },
+    {
+      "hits": 4,
+      "median_seconds": 13.39,
+      "missing": 2,
+      "model": "gemma3:4b",
+      "n": 6,
+      "slots": 18,
+      "view": "full"
+    },
+    {
+      "hits": 1,
+      "median_seconds": 9.615,
+      "missing": 10,
+      "model": "qwen2.5-coder:7b",
+      "n": 6,
+      "slots": 18,
+      "view": "lead"
+    },
+    {
+      "hits": 1,
+      "median_seconds": 10.719999999999999,
+      "missing": 11,
+      "model": "qwen2.5-coder:7b",
+      "n": 6,
+      "slots": 18,
+      "view": "skim"
+    },
+    {
+      "hits": 2,
+      "median_seconds": 25.075000000000003,
+      "missing": 11,
+      "model": "qwen2.5-coder:7b",
+      "n": 6,
+      "slots": 18,
+      "view": "full"
+    }
+  ]
+}

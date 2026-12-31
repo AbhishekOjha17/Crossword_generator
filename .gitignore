@@ -1,0 +1,26 @@
+# Supplied brief and fixtures stay local
+*.pdf
+sample_puzzle.json
+check_puzzle.py
+# Never publish the local dataset, study responses, prompts or private credentials
+data/
+private/
+participants/
+.env*
+*.pem
+*.key
+*.sqlite*
+__pycache__/
+.venv/
+.pytest_cache/
+*.log
+results/local/
+results/decisions.json
+results/selector-*.json
+results/raw/
+*.tmp
+*.zip
+.vscode/
+.DS_Store
+
+results/hosted/

@@ -1,0 +1,250 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2640" height="3766" viewBox="0 0 2640 3766"><title>Which words will readers remember? Dubdub news crossword plan</title><rect width="100%" height="100%" fill="#fcfcf9"/>
+<rect x="55" y="40" width="2530" height="210" rx="26" fill="#102f43" stroke="#102f43" stroke-width="1"/>
+<text x="105" y="90.32" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#80ecd0" text-anchor="start">DUBDUB     /     NEWS CROSSWORD     /     ENGINE DESIGN AND HUMAN EVALUATION</text>
+<text x="100" y="174.24" font-family="Arial, Helvetica, sans-serif" font-size="68" fill="#ffffff" text-anchor="start">Which words will readers remember?</text>
+<text x="104" y="222.97" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#c8e2ee" text-anchor="start">Test the word choices before the grid constrains them. Then test what the crossings change.</text>
+<rect x="2372" y="72" width="26" height="26" rx="4" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+<rect x="2434" y="72" width="26" height="26" rx="4" fill="#80ecd0" stroke="#80ecd0" stroke-width="1"/>
+<rect x="2465" y="72" width="26" height="26" rx="4" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+<rect x="2496" y="72" width="26" height="26" rx="4" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+<rect x="2372" y="103" width="26" height="26" rx="4" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+<rect x="2403" y="103" width="26" height="26" rx="4" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+<rect x="2434" y="103" width="26" height="26" rx="4" fill="#80ecd0" stroke="#80ecd0" stroke-width="1"/>
+<rect x="2496" y="103" width="26" height="26" rx="4" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+<rect x="2403" y="134" width="26" height="26" rx="4" fill="#80ecd0" stroke="#80ecd0" stroke-width="1"/>
+<rect x="2434" y="134" width="26" height="26" rx="4" fill="#80ecd0" stroke="#80ecd0" stroke-width="1"/>
+<rect x="2465" y="134" width="26" height="26" rx="4" fill="#80ecd0" stroke="#80ecd0" stroke-width="1"/>
+<rect x="2372" y="165" width="26" height="26" rx="4" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+<rect x="2434" y="165" width="26" height="26" rx="4" fill="#80ecd0" stroke="#80ecd0" stroke-width="1"/>
+<rect x="2465" y="165" width="26" height="26" rx="4" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+<rect x="2496" y="165" width="26" height="26" rx="4" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+<rect x="2372" y="196" width="26" height="26" rx="4" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+<rect x="2403" y="196" width="26" height="26" rx="4" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+<rect x="2434" y="196" width="26" height="26" rx="4" fill="#80ecd0" stroke="#80ecd0" stroke-width="1"/>
+<rect x="2496" y="196" width="26" height="26" rx="4" fill="#ffffff" stroke="#ffffff" stroke-width="1"/>
+<rect x="100" y="299" width="2440" height="247" rx="18" fill="#ffffff" stroke="#b7c8cf" stroke-width="2"/>
+<polyline points="889,333 889,510" fill="none" stroke="#b7c8cf" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<polyline points="1703,333 1703,510" fill="none" stroke="#b7c8cf" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="136" y="350.39" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#526b7a" text-anchor="start">INPUT   /   SAME-DAY NEWS</text>
+<text x="136" y="406.34000000000003" font-family="Arial, Helvetica, sans-serif" font-size="38" fill="#122e43" text-anchor="start">Freeze the mobile article</text>
+<text x="136" y="449.04" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">Save publisher, URL, original date, body and</text>
+<text x="136" y="483.2" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">rendered layout. Reject unverifiable stories.</text>
+<text x="136" y="517.36" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">Keep a snapshot ID for exact replay.</text>
+<text x="928" y="350.39" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#526b7a" text-anchor="start">EVIDENCE   /   CREATOR ONLY</text>
+<text x="928" y="406.34000000000003" font-family="Arial, Helvetica, sans-serif" font-size="38" fill="#122e43" text-anchor="start">Extract facts with proof</text>
+<text x="928" y="449.04" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">Link each claim to its supporting passage.</text>
+<text x="928" y="483.2" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">Tag the headline, lead, image captions and</text>
+<text x="928" y="517.36" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">body. A name alone cannot prove who won.</text>
+<text x="1740" y="350.39" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#526b7a" text-anchor="start">ACCESS   /   BEFORE ANY READING</text>
+<text x="1740" y="406.34000000000003" font-family="Arial, Helvetica, sans-serif" font-size="38" fill="#122e43" text-anchor="start">Match the information available</text>
+<text x="1740" y="449.04" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">Use the assigned news view for each reader.</text>
+<text x="1740" y="483.2" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">Hide all other bodies, captions and snippets.</text>
+<text x="1740" y="517.36" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">Use only visible cues to predict recall.</text>
+<rect x="100" y="609" width="75" height="60" rx="12" fill="#087361" stroke="#087361" stroke-width="1"/>
+<text x="137.5" y="647.76" font-family="Arial, Helvetica, sans-serif" font-size="32" fill="#ffffff" text-anchor="middle">01</text>
+<text x="201" y="651.5" font-family="Arial, Helvetica, sans-serif" font-size="50" fill="#122e43" text-anchor="start">Can we predict a reader’s choice of words?</text>
+<text x="2540" y="646.25" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#087361" text-anchor="end">RESEARCH    /    DEVELOPMENT STORIES</text>
+<rect x="100" y="728" width="1140" height="595" rx="22" fill="#e5f6ef" stroke="#087361" stroke-width="2.5"/>
+<text x="132" y="768.39" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#087361" text-anchor="start">HUMAN REFERENCE   /   TWO INDEPENDENT GROUPS</text>
+<text x="132" y="820.34" font-family="Arial, Helvetica, sans-serif" font-size="38" fill="#122e43" text-anchor="start">Collect answers without showing suggestions</text>
+<text x="132" y="873.04" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">Group A closes the article and recalls up to three facts.</text>
+<text x="132" y="906.64" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">Group B reads the article and picks three crossword answers.</text>
+<text x="132" y="940.24" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">Match time limits and access. Allow only A–Z fills of 3–9 letters.</text>
+<text x="132" y="973.8399999999999" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start"></text>
+<text x="132" y="1007.44" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">Keep their raw words. Match aliases and check the relation</text>
+<text x="132" y="1041.04" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">blind to model rankings. Count how many readers agree.</text>
+<rect x="1400" y="728" width="1140" height="595" rx="22" fill="#eaf2ff" stroke="#205bad" stroke-width="2.5"/>
+<text x="1432" y="768.39" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#205bad" text-anchor="start">CREATOR   /   PREDICTIONS LOCKED BEFORE SCORING</text>
+<text x="1432" y="820.34" font-family="Arial, Helvetica, sans-serif" font-size="38" fill="#122e43" text-anchor="start">Predict recall and word choice separately</text>
+<text x="1432" y="873.04" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">Use a headline-and-lead baseline. Compare it with</text>
+<text x="1432" y="906.64" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">a ranker using interest, repeated facts and visible layout.</text>
+<text x="1432" y="940.24" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">Vary one feature at a time, like type size or image location.</text>
+<text x="1432" y="973.8399999999999" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start"></text>
+<text x="1432" y="1007.44" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">Rank facts by expected recall. Rank eligible 3–9 letter fills</text>
+<text x="1432" y="1041.04" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">by expected selection. Save both lists before grid search.</text>
+<polyline points="667,547 667,586" fill="none" stroke="#526b7a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="667,586 68,586" fill="none" stroke="#526b7a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="68,586 68,912 90,912" fill="none" stroke="#087361" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+<polyline points="73.1470964671936,920.7738043352882 90,912 73.1470964671936,903.2261956647118" stroke="#087361" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="4"/>
+<polyline points="1970,547 1970,586" fill="none" stroke="#526b7a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="1970,586 2572,586" fill="none" stroke="#526b7a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+<polyline points="2572,586 2572,912 2550,912" fill="none" stroke="#205bad" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+<polyline points="2566.8529035328065,903.2261956647118 2550,912 2566.8529035328065,920.7738043352882" stroke="#205bad" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="4"/>
+<polyline points="135,1073 1204,1073" fill="none" stroke="#a2d1bc" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<polyline points="1433,1073 2504,1073" fill="none" stroke="#acc9e5" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="132" y="1120.46" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#087361" text-anchor="start">ILLUSTRATION ONLY   /   TWO GROUPS OF TEN FULL-ARTICLE READERS</text>
+<text x="132" y="1183.04" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#122e43" text-anchor="start">A     Recalled that Pune won</text>
+<rect x="635" y="1161" width="34" height="29" rx="5" fill="#087361" stroke="#087361" stroke-width="1"/>
+<rect x="678" y="1161" width="34" height="29" rx="5" fill="#087361" stroke="#087361" stroke-width="1"/>
+<rect x="721" y="1161" width="34" height="29" rx="5" fill="#087361" stroke="#087361" stroke-width="1"/>
+<rect x="764" y="1161" width="34" height="29" rx="5" fill="#c2e0d4" stroke="#c2e0d4" stroke-width="1"/>
+<rect x="807" y="1161" width="34" height="29" rx="5" fill="#c2e0d4" stroke="#c2e0d4" stroke-width="1"/>
+<rect x="850" y="1161" width="34" height="29" rx="5" fill="#c2e0d4" stroke="#c2e0d4" stroke-width="1"/>
+<rect x="893" y="1161" width="34" height="29" rx="5" fill="#c2e0d4" stroke="#c2e0d4" stroke-width="1"/>
+<rect x="936" y="1161" width="34" height="29" rx="5" fill="#c2e0d4" stroke="#c2e0d4" stroke-width="1"/>
+<rect x="979" y="1161" width="34" height="29" rx="5" fill="#c2e0d4" stroke="#c2e0d4" stroke-width="1"/>
+<rect x="1022" y="1161" width="34" height="29" rx="5" fill="#c2e0d4" stroke="#c2e0d4" stroke-width="1"/>
+<text x="1108" y="1183.11" font-family="Arial, Helvetica, sans-serif" font-size="27" fill="#087361" text-anchor="start">3 / 10</text>
+<text x="132" y="1249.04" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#122e43" text-anchor="start">B     Chose PUNE for a grid</text>
+<rect x="635" y="1227" width="34" height="29" rx="5" fill="#087361" stroke="#087361" stroke-width="1"/>
+<rect x="678" y="1227" width="34" height="29" rx="5" fill="#087361" stroke="#087361" stroke-width="1"/>
+<rect x="721" y="1227" width="34" height="29" rx="5" fill="#087361" stroke="#087361" stroke-width="1"/>
+<rect x="764" y="1227" width="34" height="29" rx="5" fill="#087361" stroke="#087361" stroke-width="1"/>
+<rect x="807" y="1227" width="34" height="29" rx="5" fill="#087361" stroke="#087361" stroke-width="1"/>
+<rect x="850" y="1227" width="34" height="29" rx="5" fill="#087361" stroke="#087361" stroke-width="1"/>
+<rect x="893" y="1227" width="34" height="29" rx="5" fill="#087361" stroke="#087361" stroke-width="1"/>
+<rect x="936" y="1227" width="34" height="29" rx="5" fill="#c2e0d4" stroke="#c2e0d4" stroke-width="1"/>
+<rect x="979" y="1227" width="34" height="29" rx="5" fill="#c2e0d4" stroke="#c2e0d4" stroke-width="1"/>
+<rect x="1022" y="1227" width="34" height="29" rx="5" fill="#c2e0d4" stroke="#c2e0d4" stroke-width="1"/>
+<text x="1108" y="1249.11" font-family="Arial, Helvetica, sans-serif" font-size="27" fill="#087361" text-anchor="start">7 / 10</text>
+<text x="1432" y="1120.46" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#205bad" text-anchor="start">DEVELOPMENT DATA ONLY   /   FREEZE BEFORE THE BLIND TEST</text>
+<text x="1432" y="1176.04" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#122e43" text-anchor="start">Create separate datasets for the two groups.</text>
+<text x="1432" y="1210.2" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#122e43" text-anchor="start">Did A recall the fact? Did B choose the word? With enough data,</text>
+<text x="1432" y="1244.36" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#122e43" text-anchor="start">fit a small logistic model for each outcome. Hold back whole</text>
+<text x="1432" y="1278.52" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#122e43" text-anchor="start">stories and readers. Never use the creator’s scores as labels.</text>
+<rect x="380" y="1411" width="1880" height="211" rx="20" fill="#ffffff" stroke="#087361" stroke-width="3"/>
+<text x="423" y="1455.39" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#087361" text-anchor="start">BLIND TEST   /   NEW PEOPLE AND NEW STORIES</text>
+<text x="423" y="1512.27" font-family="Arial, Helvetica, sans-serif" font-size="39" fill="#122e43" text-anchor="start">Does layout improve predictions beyond the headline and lead?</text>
+<text x="423" y="1557.97" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#314d5f" text-anchor="start">Score the overlap of the model’s top three fills with each person’s three picks. Check recall predictions separately.</text>
+<text x="423" y="1595.09" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#314d5f" text-anchor="start">Check how often people agree with one another. Keep the simpler rule unless new features help on fresh stories.</text>
+<polyline points="670,1332 670,1400" fill="none" stroke="#087361" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+<polyline points="661.2261956647118,1383.1470964671937 670,1400 678.7738043352882,1383.1470964671937" stroke="#087361" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="4"/>
+<polyline points="1970,1332 1970,1400" fill="none" stroke="#205bad" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+<polyline points="1961.226195664712,1383.1470964671937 1970,1400 1978.773804335288,1383.1470964671937" stroke="#205bad" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="4"/>
+<rect x="100" y="1701" width="75" height="60" rx="12" fill="#205bad" stroke="#205bad" stroke-width="1"/>
+<text x="137.5" y="1739.76" font-family="Arial, Helvetica, sans-serif" font-size="32" fill="#ffffff" text-anchor="middle">02</text>
+<text x="201" y="1743.5" font-family="Arial, Helvetica, sans-serif" font-size="50" fill="#122e43" text-anchor="start">Can the selected words make a fair game?</text>
+<text x="2540" y="1738.25" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#205bad" text-anchor="end">ASSIGNMENT    +    INDEPENDENT HUMAN CHECK</text>
+<rect x="100" y="1826" width="720" height="315" rx="22" fill="#e5f6ef" stroke="#087361" stroke-width="2.5"/>
+<text x="132" y="1866.39" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#087361" text-anchor="start">GROUP C   /   FRESH HUMAN SOLVERS</text>
+<text x="132" y="1918.34" font-family="Arial, Helvetica, sans-serif" font-size="38" fill="#122e43" text-anchor="start">Play without priming</text>
+<text x="132" y="1971.04" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">Use new readers who never saw the</text>
+<text x="132" y="2004.64" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">word lists. Give them matching news</text>
+<text x="132" y="2038.24" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">access and puzzle. Log first guesses,</text>
+<text x="132" y="2071.84" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">skips, revealed letters and stopping.</text>
+<text x="132" y="2105.44" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">Use only consented sessions.</text>
+<rect x="960" y="1826" width="720" height="315" rx="22" fill="#eaf2ff" stroke="#205bad" stroke-width="2.5"/>
+<text x="992" y="1866.39" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#205bad" text-anchor="start">CREATOR   /   ONE SHARED PUZZLE</text>
+<text x="992" y="1918.34" font-family="Arial, Helvetica, sans-serif" font-size="38" fill="#122e43" text-anchor="start">Fit eight connected answers</text>
+<text x="992" y="1971.04" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">Build a legal 9×9 from verified facts.</text>
+<text x="992" y="2004.64" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">For popular picks with low recall, try</text>
+<text x="992" y="2038.24" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">a crossing that rules out a rival. Log</text>
+<text x="992" y="2071.84" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">why other picks failed to fit. Share the</text>
+<text x="992" y="2105.44" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">same blank grid and clues. Hide the key.</text>
+<rect x="1820" y="1826" width="720" height="315" rx="22" fill="#f1edfd" stroke="#643e9f" stroke-width="2.5"/>
+<text x="1852" y="1866.39" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#643e9f" text-anchor="start">OFFICIAL PLAYER   /   CONSECUTIVE MISSES</text>
+<text x="1852" y="1918.34" font-family="Arial, Helvetica, sans-serif" font-size="38" fill="#122e43" text-anchor="start">Freeze three isolated players</text>
+<text x="1852" y="1971.04" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">Sports gets sports stories in full, limit 3.</text>
+<text x="1852" y="2004.64" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">Entertainment gets its stories, limit 4.</text>
+<text x="1852" y="2038.24" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">Current affairs gets politics, business</text>
+<text x="1852" y="2071.84" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">and tech, limit 6. Elsewhere, headlines</text>
+<text x="1852" y="2105.44" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">only. Reset memory for each puzzle.</text>
+<polyline points="1320,1632 1320,1816" fill="none" stroke="#205bad" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+<polyline points="1311.226195664712,1799.1470964671937 1320,1816 1328.773804335288,1799.1470964671937" stroke="#205bad" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="4"/>
+<polyline points="950,1983 830,1983" fill="none" stroke="#087361" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+<polyline points="846.8529035328064,1974.226195664712 830,1983 846.8529035328064,1991.773804335288" stroke="#087361" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="4"/>
+<polyline points="1690,1983 1810,1983" fill="none" stroke="#643e9f" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+<polyline points="1793.1470964671937,1991.773804335288 1810,1983 1793.1470964671937,1974.226195664712" stroke="#643e9f" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="4"/>
+<rect x="100" y="2246" width="720" height="311" rx="22" fill="#ffffff" stroke="#087361" stroke-width="2.5"/>
+<text x="132" y="2286.39" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#087361" text-anchor="start">HUMAN CHECK   /   DEVELOPMENT ONLY</text>
+<text x="132" y="2338.34" font-family="Arial, Helvetica, sans-serif" font-size="38" fill="#122e43" text-anchor="start">Compare clue by clue</text>
+<text x="132" y="2391.04" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">An alternate reader takes short notes</text>
+<text x="132" y="2424.64" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">before seeing clues, then uses only its</text>
+<text x="132" y="2458.24" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">notes. Compare both readers to people</text>
+<text x="132" y="2491.84" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">on first guesses, common mistakes and</text>
+<text x="132" y="2525.44" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">which letters help. Keep all tests separate.</text>
+<rect x="960" y="2246" width="720" height="311" rx="22" fill="#eaf2ff" stroke="#205bad" stroke-width="2.5"/>
+<text x="992" y="2286.39" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#205bad" text-anchor="start">CREATOR   /   FIVE LEARNING DATES</text>
+<text x="992" y="2338.34" font-family="Arial, Helvetica, sans-serif" font-size="38" fill="#122e43" text-anchor="start">Change one decision rule</text>
+<text x="992" y="2391.04" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">Read the traces after each round.</text>
+<text x="992" y="2424.64" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">Automatically compare one change on</text>
+<text x="992" y="2458.24" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">the same input. Save the rule, its</text>
+<text x="992" y="2491.84" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">evidence and the rejected alternative.</text>
+<text x="992" y="2525.44" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">Apply it to the next fresh date.</text>
+<rect x="1820" y="2246" width="720" height="311" rx="22" fill="#ffffff" stroke="#643e9f" stroke-width="2.5"/>
+<text x="1852" y="2286.39" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#643e9f" text-anchor="start">HIDDEN SCORER   /   ATTEMPT LOG</text>
+<text x="1852" y="2338.34" font-family="Arial, Helvetica, sans-serif" font-size="38" fill="#122e43" text-anchor="start">Record the whole sequence</text>
+<text x="1852" y="2391.04" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">Log ID, guess, mask, correctness and</text>
+<text x="1852" y="2424.64" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">miss streak. Empty guesses count as</text>
+<text x="1852" y="2458.24" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">misses. A solve resets the streak. Stop</text>
+<text x="1852" y="2491.84" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">at the limit. Leave unseen clues unscored.</text>
+<text x="1852" y="2525.44" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#314d5f" text-anchor="start">Target 5–6 for each persona.</text>
+<polyline points="460,2151 460,2236" fill="none" stroke="#087361" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+<polyline points="451.22619566471184,2219.1470964671935 460,2236 468.77380433528816,2219.1470964671935" stroke="#087361" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="4"/>
+<polyline points="2180,2151 2180,2236" fill="none" stroke="#643e9f" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+<polyline points="2171.2261956647117,2219.1470964671935 2180,2236 2188.7738043352883,2219.1470964671935" stroke="#643e9f" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="4"/>
+<polyline points="1810,2402 1690,2402" fill="none" stroke="#205bad" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+<polyline points="1706.8529035328063,2393.2261956647117 1690,2402 1706.8529035328063,2410.7738043352883" stroke="#205bad" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="4"/>
+<polyline points="1320,2236 1320,2151" fill="none" stroke="#205bad" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+<polyline points="1328.773804335288,2167.8529035328065 1320,2151 1311.226195664712,2167.8529035328065" stroke="#205bad" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="4"/>
+<text x="1340" y="2200.39" font-family="Arial, Helvetica, sans-serif" font-size="23" fill="#205bad" text-anchor="start">Next date</text>
+<polyline points="2180,2567 2180,2624 460,2624 460,2567" fill="none" stroke="#643e9f" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" stroke-dasharray="12 12"/>
+<polyline points="468.77380433528816,2583.8529035328065 460,2567 451.22619566471184,2583.8529035328065" stroke="#643e9f" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="4"/>
+<rect x="870" y="2597" width="900" height="49" rx="0" fill="#fcfcf9" stroke="#fcfcf9" stroke-width="1"/>
+<text x="1320" y="2629.11" font-family="Arial, Helvetica, sans-serif" font-size="27" fill="#643e9f" text-anchor="middle">Compare frozen player traces with independent human play</text>
+<rect x="100" y="2728" width="75" height="60" rx="12" fill="#99480d" stroke="#99480d" stroke-width="1"/>
+<text x="137.5" y="2766.76" font-family="Arial, Helvetica, sans-serif" font-size="32" fill="#ffffff" text-anchor="middle">03</text>
+<text x="201" y="2770.5" font-family="Arial, Helvetica, sans-serif" font-size="50" fill="#122e43" text-anchor="start">Did the letter change the guess?</text>
+<text x="2540" y="2765.25" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#99480d" text-anchor="end">CONTROLLED EXAMPLE    /    FICTIONAL NEWS</text>
+<rect x="100" y="2846" width="2440" height="488" rx="22" fill="#ffffff" stroke="#b7c8cf" stroke-width="2"/>
+<text x="140" y="2911.41" font-family="Arial, Helvetica, sans-serif" font-size="37" fill="#122e43" text-anchor="start">Headline   /   Puri and Pune shortlisted for robotics final</text>
+<text x="1392" y="2911.41" font-family="Arial, Helvetica, sans-serif" font-size="37" fill="#122e43" text-anchor="start">Clue   /   Which city won the bid to host the final?  (4)</text>
+<polyline points="139,2950 2500,2950" fill="none" stroke="#b7c8cf" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="144" y="3016.25" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#99480d" text-anchor="start">A   /   CROSS AT P</text>
+<rect x="144" y="3047" width="48" height="48" rx="0" fill="#99480d" stroke="#99480d" stroke-width="1.8"/>
+<text x="168.0" y="3079.97" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#ffffff" text-anchor="middle">P</text>
+<rect x="192" y="3047" width="48" height="48" rx="0" fill="#eef3f6" stroke="#526b7a" stroke-width="1.8"/>
+<text x="216.0" y="3079.97" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#122e43" text-anchor="middle">A</text>
+<rect x="240" y="3047" width="48" height="48" rx="0" fill="#eef3f6" stroke="#526b7a" stroke-width="1.8"/>
+<text x="264.0" y="3079.97" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#122e43" text-anchor="middle">N</text>
+<rect x="288" y="3047" width="48" height="48" rx="0" fill="#eef3f6" stroke="#526b7a" stroke-width="1.8"/>
+<text x="312.0" y="3079.97" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#122e43" text-anchor="middle">D</text>
+<rect x="336" y="3047" width="48" height="48" rx="0" fill="#eef3f6" stroke="#526b7a" stroke-width="1.8"/>
+<text x="360.0" y="3079.97" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#122e43" text-anchor="middle">Y</text>
+<rect x="384" y="3047" width="48" height="48" rx="0" fill="#eef3f6" stroke="#526b7a" stroke-width="1.8"/>
+<text x="408.0" y="3079.97" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#122e43" text-anchor="middle">A</text>
+<rect x="144" y="3095" width="48" height="48" rx="0" fill="#ffffff" stroke="#99480d" stroke-width="2.3"/>
+<rect x="144" y="3143" width="48" height="48" rx="0" fill="#ffffff" stroke="#99480d" stroke-width="2.3"/>
+<rect x="144" y="3191" width="48" height="48" rx="0" fill="#ffffff" stroke="#99480d" stroke-width="2.3"/>
+<text x="475" y="3108.69" font-family="Arial, Helvetica, sans-serif" font-size="33" fill="#99480d" text-anchor="start">P _ _ _</text>
+<text x="475" y="3175.9" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#122e43" text-anchor="start">PUNE and</text>
+<text x="475" y="3213.4" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#122e43" text-anchor="start">PURI both fit.</text>
+<text x="801" y="3016.25" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#087361" text-anchor="start">B   /   CROSS AT N</text>
+<rect x="801" y="3143" width="48" height="48" rx="0" fill="#eef3f6" stroke="#526b7a" stroke-width="1.8"/>
+<text x="825.0" y="3175.97" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#122e43" text-anchor="middle">P</text>
+<rect x="849" y="3143" width="48" height="48" rx="0" fill="#eef3f6" stroke="#526b7a" stroke-width="1.8"/>
+<text x="873.0" y="3175.97" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#122e43" text-anchor="middle">A</text>
+<rect x="897" y="3143" width="48" height="48" rx="0" fill="#087361" stroke="#087361" stroke-width="1.8"/>
+<text x="921.0" y="3175.97" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#ffffff" text-anchor="middle">N</text>
+<rect x="945" y="3143" width="48" height="48" rx="0" fill="#eef3f6" stroke="#526b7a" stroke-width="1.8"/>
+<text x="969.0" y="3175.97" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#122e43" text-anchor="middle">D</text>
+<rect x="993" y="3143" width="48" height="48" rx="0" fill="#eef3f6" stroke="#526b7a" stroke-width="1.8"/>
+<text x="1017.0" y="3175.97" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#122e43" text-anchor="middle">Y</text>
+<rect x="1041" y="3143" width="48" height="48" rx="0" fill="#eef3f6" stroke="#526b7a" stroke-width="1.8"/>
+<text x="1065.0" y="3175.97" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#122e43" text-anchor="middle">A</text>
+<rect x="897" y="3047" width="48" height="48" rx="0" fill="#ffffff" stroke="#087361" stroke-width="2.3"/>
+<rect x="897" y="3095" width="48" height="48" rx="0" fill="#ffffff" stroke="#087361" stroke-width="2.3"/>
+<rect x="897" y="3191" width="48" height="48" rx="0" fill="#ffffff" stroke="#087361" stroke-width="2.3"/>
+<text x="1132" y="3108.69" font-family="Arial, Helvetica, sans-serif" font-size="33" fill="#087361" text-anchor="start">_ _ N _</text>
+<text x="1132" y="3175.9" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#122e43" text-anchor="start">PUNE fits.</text>
+<text x="1132" y="3213.4" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#122e43" text-anchor="start">PURI is out.</text>
+<polyline points="1422,2986 1422,3284" fill="none" stroke="#b7c8cf" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<text x="1470" y="3016.25" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#99480d" text-anchor="start">HOW TO TEST THE CAUSE</text>
+<text x="1470" y="3071.9" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#314d5f" text-anchor="start">Randomly show each new solver one pattern after PANDYA.</text>
+<text x="1470" y="3110.9" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#314d5f" text-anchor="start">Hold the clue and news fixed. Compare correct first guesses.</text>
+<text x="1470" y="3149.9" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#314d5f" text-anchor="start">Swap the city order in a separate test for first-name bias.</text>
+<text x="1470" y="3215.97" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#99480d" text-anchor="start">Rule to try next</text>
+<text x="1470" y="3260.97" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#314d5f" text-anchor="start">If the result holds, try crossings that remove a real rival.</text>
+<text x="1470" y="3297.22" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#314d5f" text-anchor="start">Check the next puzzle before claiming an improvement.</text>
+<rect x="55" y="3406" width="2530" height="298" rx="26" fill="#102f43" stroke="#102f43" stroke-width="1"/>
+<text x="103" y="3465.18" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#80ecd0" text-anchor="start">04     /     FREEZE AND TEST ON THREE UNSEEN DATES</text>
+<text x="103" y="3540.71" font-family="Arial, Helvetica, sans-serif" font-size="47" fill="#ffffff" text-anchor="start">Did the creator improve, and did its mistakes look human?</text>
+<text x="104" y="3608.46" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#80ecd0" text-anchor="start">PAIR THE RUNS</text>
+<text x="104" y="3647.04" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#ffffff" text-anchor="start">Run the initial and final policies on matching</text>
+<text x="104" y="3681.2" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#ffffff" text-anchor="start">snapshots. Include the day before submission.</text>
+<text x="947" y="3608.46" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#80ecd0" text-anchor="start">REPORT EVERY PERSONA</text>
+<text x="947" y="3647.04" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#ffffff" text-anchor="start">Show scores, distance from 5–6 and all-three</text>
+<text x="947" y="3681.2" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#ffffff" text-anchor="start">success by date. Keep both policies frozen.</text>
+<text x="1772" y="3608.46" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#80ecd0" text-anchor="start">KEEP THE CLAIMS SEPARATE</text>
+<text x="1772" y="3647.04" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#ffffff" text-anchor="start">Simulator scores test the assignment goal.</text>
+<text x="1772" y="3681.2" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#ffffff" text-anchor="start">Human data tests whether the model fits.</text></svg>

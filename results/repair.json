@@ -1,0 +1,122 @@
+[
+  {
+    "hits": 5,
+    "match_when_valid": 0.3333333333333333,
+    "model": "gemma3:4b",
+    "postprocess": "strict",
+    "precision": 0.2777777777777778,
+    "slots": 18,
+    "valid": 15,
+    "view": "lead"
+  },
+  {
+    "hits": 5,
+    "match_when_valid": 0.3125,
+    "model": "gemma3:4b",
+    "postprocess": "last_valid_token",
+    "precision": 0.2777777777777778,
+    "slots": 18,
+    "valid": 16,
+    "view": "lead"
+  },
+  {
+    "hits": 4,
+    "match_when_valid": 0.2857142857142857,
+    "model": "gemma3:4b",
+    "postprocess": "strict",
+    "precision": 0.2222222222222222,
+    "slots": 18,
+    "valid": 14,
+    "view": "skim"
+  },
+  {
+    "hits": 5,
+    "match_when_valid": 0.3125,
+    "model": "gemma3:4b",
+    "postprocess": "last_valid_token",
+    "precision": 0.2777777777777778,
+    "slots": 18,
+    "valid": 16,
+    "view": "skim"
+  },
+  {
+    "hits": 4,
+    "match_when_valid": 0.25,
+    "model": "gemma3:4b",
+    "postprocess": "strict",
+    "precision": 0.2222222222222222,
+    "slots": 18,
+    "valid": 16,
+    "view": "full"
+  },
+  {
+    "hits": 4,
+    "match_when_valid": 0.23529411764705882,
+    "model": "gemma3:4b",
+    "postprocess": "last_valid_token",
+    "precision": 0.2222222222222222,
+    "slots": 18,
+    "valid": 17,
+    "view": "full"
+  },
+  {
+    "hits": 1,
+    "match_when_valid": 0.125,
+    "model": "qwen2.5-coder:7b",
+    "postprocess": "strict",
+    "precision": 0.05555555555555555,
+    "slots": 18,
+    "valid": 8,
+    "view": "lead"
+  },
+  {
+    "hits": 6,
+    "match_when_valid": 0.42857142857142855,
+    "model": "qwen2.5-coder:7b",
+    "postprocess": "last_valid_token",
+    "precision": 0.3333333333333333,
+    "slots": 18,
+    "valid": 14,
+    "view": "lead"
+  },
+  {
+    "hits": 1,
+    "match_when_valid": 0.14285714285714285,
+    "model": "qwen2.5-coder:7b",
+    "postprocess": "strict",
+    "precision": 0.05555555555555555,
+    "slots": 18,
+    "valid": 7,
+    "view": "skim"
+  },
+  {
+    "hits": 5,
+    "match_when_valid": 0.35714285714285715,
+    "model": "qwen2.5-coder:7b",
+    "postprocess": "last_valid_token",
+    "precision": 0.2777777777777778,
+    "slots": 18,
+    "valid": 14,
+    "view": "skim"
+  },
+  {
+    "hits": 2,
+    "match_when_valid": 0.2857142857142857,
+    "model": "qwen2.5-coder:7b",
+    "postprocess": "strict",
+    "precision": 0.1111111111111111,
+    "slots": 18,
+    "valid": 7,
+    "view": "full"
+  },
+  {
+    "hits": 8,
+    "match_when_valid": 0.5333333333333333,
+    "model": "qwen2.5-coder:7b",
+    "postprocess": "last_valid_token",
+    "precision": 0.4444444444444444,
+    "slots": 18,
+    "valid": 15,
+    "view": "full"
+  }
+]

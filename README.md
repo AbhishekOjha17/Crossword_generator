@@ -1,0 +1,64 @@
+# Dubdub · News crossword experiments
+
+This repository contains the first research checkpoint. It measures how word selection changes with the amount of article text, the reading strategy and the model. It also includes a separate test of how a crossing letter affects a fixed crossword player. Results and limitations are in [REPORT.md](REPORT.md).
+
+[Editable Excalidraw design](design/Dubdub-Reading-to-Crossword.excalidraw) · [View the diagram](design/Dubdub-Reading-to-Crossword.svg)
+
+## Run locally
+
+Use Python 3.13. From this folder in PowerShell run
+
+~~~powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe benchmark.py
+.\.venv\Scripts\python.exe crossing_lab.py --json results/crossings.json
+.\.venv\Scripts\python.exe planner.py
+.\.venv\Scripts\python.exe -B -m unittest -v
+~~~
+
+On first use, corpus.py retrieves the [DUC-2001 preprocessed corpus](https://github.com/boudinfl/duc-2001-pre/tree/50d432bc3e02e65500fe0ff78a1025e39a43c9a7) and checks the archive SHA-256. The local data directory and individual article decisions stay out of Git. Keep the archive for offline rebuilds. Delete only the generated data/corpus.json when changing the split or parser. This research resplits a test-only corpus, so its scores are internal comparisons, not leaderboard results. Use the original repository's attribution and access terms.
+
+## Compare generative models locally
+
+If Ollama is running with gemma3:4b and qwen2.5-coder:7b already installed, run
+
+~~~powershell
+python models.py
+python compare.py
+~~~
+
+No cloud calls or API keys. A completed request is cached by model digest, prompt, article text and decoding settings. Set aside results/local before changing prompt versions or models. Both models must complete the same panel for compare.py to score it. Six short articles are a diagnostic sample. Try a larger paired panel with models.py --n and compare(n) before drawing broad conclusions.
+
+## Where to inspect decisions
+
+- corpus.py defines the eligibility filter, deterministic similarity groups, input budgets and skim heuristic.
+- benchmark.py estimates weights, fits a second tree model, evaluates against frequency and computes paired group bootstrap intervals.
+- results/metrics.csv contains development and test runs. results/weights.json stores feature names, coefficients and observation counts. IDF dictionaries and per-document predictions are regenerated locally.
+- models.py submits the same text and instructions to both models. compare.py computes exact matches and model overlap.
+- crossing_lab.py and planner.py use invented stories. Neither is a submission puzzle. The planner is a sandbox for optional forecasts, separate from model selection.
+- The supplied PDF, checker and sample are kept private and unchanged. The research commands work without them.
+
+## Experiment boundary
+
+Reader keyphrases are a proxy for editorial salience. The documents contain sentence and part-of-speech structure, with no screen layout, gaze, actual user scrolls or delayed memory responses. Compare voluntary human word choice, recall and solving independently before interpreting the ranked words as a human model. The official creator must learn from fixed gameplay only. Never use experimental model swaps as official improvement evidence.
+
+
+## Free hosted runs
+
+Place a fresh OpenRouter key in a locally ignored .env file beside hosted.py using OPENROUTER_API_KEY= followed by the value. The nonempty file value takes priority over the process environment. In a synced folder prefer a Windows user variable if you want to keep the key out of cloud storage. Never paste credentials into issues, prompts or Git. Check with git check-ignore .env before adding any credentials.
+
+~~~powershell
+python hosted.py --trial
+python hosted.py
+python compare.py --hosted z-ai/glm-5.3:free nvidia/nemotron-3.5-super-vl:free
+~~~
+
+Only explicitly listed free model IDs are allowed. The client checks the live catalog, sets zero maximum provider prices and never falls back to a paid model. Free availability changes. A 401 requires a valid key. A 429 or unavailable route may require a later retry. Responses are cached without the key in results/hosted. No hosted metrics are generated from partial panels. The free client requests JSON with the same instructions as the local runs, though API decoding capabilities differ.
+
+## Reproduce the exploratory formatting test
+
+Run python repair.py after the local model comparison. This script reuses cached replies. It tries the last visible, legal word from each phrase. A legal token may still be an editorially poor answer. The main table always uses the original strict criterion.
+
+The archive source and DUC reader labels are attributed to Florian Boudin's preprocessed DUC-2001 repository and Xiaojun Wan and Jianguo Xiao, *Single Document Keyphrase Extraction Using Neighborhood Knowledge*, AAAI 2008. Raw corpus files stay outside Git.
+
