@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crossings · Reader study</title>
+<style>
+:root{--paper:#f7f5ef;--white:#fffefa;--ink:#142e39;--muted:#51656b;--action:#12564e;--tint:#e1f1e8;--gold:#f4bb53;--line:#d3dad5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{width:min(100% - 40px,900px);margin:auto}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:24px 0;border-bottom:2px solid var(--ink)}
+.logo{font:700 36px/1 Georgia;letter-spacing:-1.5px;color:#132f39}
+.logo span{color:#b25621}
+.badge,.label{font-size:12px;line-height:1.45;letter-spacing:1.5px;font-weight:700;text-transform:uppercase}
+.badge{border:1px solid #92aea1;padding:6px 10px;color:var(--action);border-radius:5px}
+.label{color:var(--action)}.muted,small{color:var(--muted)}
+section[hidden],button[hidden],div[hidden],span[hidden],p[hidden]{display:none}
+h1,h2,h3,p,ul{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.03em}
+h1{font-size:clamp(44px,6vw,70px)}h2{font-size:clamp(30px,4.2vw,46px)}
+.hero{display:grid;grid-template-columns:1fr 206px;gap:42px;align-items:center;padding:58px 0 34px}
+.hero h1{margin:14px 0 18px}.hero p{max-width:580px;font-size:18px}
+.motif{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;transform:rotate(5deg);background:var(--ink);padding:4px;box-shadow:9px 10px #cad8cf;border-radius:6px;margin-right:12px}
+.motif span,.letter{display:grid;place-items:center;aspect-ratio:1;background:var(--white);font:bold 25px Georgia}
+.motif span.blank{background:var(--ink)}.motif span.focus,.given{background:var(--gold)}
+.box{background:var(--white);padding:26px 30px;border-radius:12px;border:1px solid var(--line)}
+.box p+p{margin-top:12px}
+button{white-space:nowrap;cursor:pointer;font:600 16px system-ui;padding:14px 23px;background:var(--action);border-radius:7px;color:white;border:1px solid var(--action)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,#article:focus-visible{outline:3px solid #dc8a22;outline-offset:3px}
+button:hover{background:#093e39}button:disabled{opacity:.48;cursor:default}
+button.quiet{color:var(--ink);background:transparent;border:1px solid #aebcb3}button.quiet:hover{background:var(--tint)}
+button.text{color:var(--muted);background:none;border:none;text-decoration:underline;font-weight:500;padding:8px}
+#begin{margin-top:22px}.consent{display:flex;align-items:flex-start;gap:10px;margin-top:22px;font-weight:600;cursor:pointer}
+input[type=checkbox]{width:21px;height:21px;accent-color:var(--action);margin:2px 0}
+#progress{margin:18px 0 16px}.bar{height:5px;background:#d6ded7;margin-bottom:24px;border-radius:4px;overflow:hidden}
+.bar div{background:var(--action);height:100%}
+#article{max-height:55vh;overflow:auto;margin:16px 0 20px;padding:24px 34px;scrollbar-color:#738f88 var(--white)}
+#article h2{font-size:clamp(28px,4vw,40px);margin:12px 0 22px}#article p{font:20px/1.6 Georgia;max-width:66ch}
+#timer{font:bold 24px/1 Georgia;white-space:nowrap}
+#respond{padding:28px 0}#respond h2{margin:16px 0 18px}#prompt{font-size:18px;margin:12px 0 16px}
+#pattern{display:flex;gap:5px;margin-bottom:22px}.letter{width:clamp(22px,7vw,46px);border:1px solid var(--ink);border-radius:4px}
+textarea{display:block;padding:15px;width:100%;border:1px solid #96aba4;border-radius:6px;font:18px/1.4 system-ui;resize:vertical;min-height:58px;margin-bottom:16px}
+#status{margin-top:15px;color:#94390f;font-weight:600}
+#thanks{margin:64px auto 0}#thanks p{margin:20px 0 26px}
+footer{border-top:1px solid var(--line);margin-top:34px;padding:18px 0 24px;color:var(--muted);font-size:13px}
+@media(max-width:630px){main{width:calc(100% - 32px)}.hero{display:block;padding:32px 0 22px}.motif{display:none}.box,#article{padding:18px}.logo{font-size:28px}header{padding:18px 0}.badge{letter-spacing:.6px;font-size:10px}button{padding:12px}#article p{font-size:18px}#article{max-height:48vh}.hero p{font-size:16px}}
+</style>
+<main>
+<header><div class="logo">Crossings<span>.</span></div><span id="mode" class="badge">Reader study</span></header>
+<section id="intro">
+<div class="hero"><div>
+<div class="label">Five short reads &nbsp; / &nbsp; About five minutes</div>
+<h1>What stays with you?</h1>
+<p class="muted">Read five news stories at your own pace, up to 45 seconds each. After each story, answer one question from memory. Skipping is fine.</p>
+</div><div class="motif" aria-hidden="true" id="motif"></div></div>
+<div class="box">
+<p><b>How this works</b></p>
+<p>You’ll either solve clues, pick crossword words or recall facts. The same task stays with you for all five stories. Please participate only once and avoid looking things up.</p>
+<p class="muted">This computer records the task, article IDs, reading time, paragraph visibility and answer matches. Typed text is processed locally and discarded. No names, accounts or external analytics. Leaving early discards this session. If the project folder uses OneDrive, the results may sync there.</p>
+<p id="practice" hidden><b>Practice only.</b> This run is stored separately and excluded from study results.</p>
+<label class="consent"><input id="consent" type="checkbox">I agree to participate and store these results locally.</label>
+</div><button id="begin" disabled>Start reading →</button>
+</section>
+<div id="progress" hidden><div class="row"><div id="counter" class="label"></div><button id="end" class="text">Leave & discard</button></div><div class="bar"><div id="meter"></div></div></div>
+<section id="read" hidden>
+<div class="row"><b id="task"></b><span id="timer"></span></div>
+<div id="article" class="box" tabindex="0" aria-label="Article"></div>
+<div class="row"><small>Scroll inside the story. It closes when you continue.</small><button id="ready">Continue →</button></div>
+</section>
+<section id="respond" hidden>
+<div id="type" class="label"></div><h2 id="question"></h2>
+<p class="muted" id="prompt"></p><div id="pattern"></div>
+<form id="form"><textarea id="response" maxlength="500" aria-label="Your response" autocomplete="off" spellcheck="false"></textarea>
+<div class="row"><button id="skip" type="button" class="quiet">Skip</button><button id="send">Next story →</button></div></form>
+</section>
+<section id="thanks" class="box" hidden><h2 id="done"></h2><p id="explain"></p><button id="restart">Back to start</button></section>
+<p id="status" role="alert"></p>
+<footer>Crossings &nbsp; / &nbsp; Reading experiment &nbsp; · &nbsp; Stories from The Guardian, December 2026</footer>
+</main>
+<script>
+const practice=__PRACTICE__, $=id=>document.getElementById(id);
+if(practice){$('mode').textContent='Practice · excluded';$('practice').hidden=false}
+for(const ch of '#R##READ#A###D##'){
+ const span=document.createElement('span');span.textContent=ch==='#'?'':ch;span.className=ch==='#'?'blank':ch==='E'?'focus':'';$('motif').append(span)
+}
+$('consent').checked=false;$('consent').onchange=()=>$('begin').disabled=!$('consent').checked;
+let sid,state,busy=false,interval,start,prev,visible=[];
+const task={choose:'Pick up to three crossword words.',recall:'Recall up to three facts.',solve:'Solve one crossword clue.'}
+async function post(path,extra={}){
+ if(busy)return;
+ busy=true;$('status').textContent='';
+ try{
+  const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sid,phase:state?.phase,token:state?.token,...extra})})
+  const data=await r.json();if(!r.ok)throw Error(data.error||'Request failed')
+  if(data.sid)sid=data.sid;state=data;render()
+ }catch(e){$('status').textContent=e.message}finally{busy=false}
+}
+function render(){
+ clearInterval(interval)
+ for(const k of ['intro','read','respond','thanks','progress'])$(k).hidden=true;
+ $('article').replaceChildren();$('response').value='';$('question').textContent='';$('pattern').replaceChildren()
+ if(['done','discarded'].includes(state.phase)){
+  let done=state.phase==='done';$('thanks').hidden=false;
+  $('done').textContent=done?'Thank you for reading.':'Session discarded.'
+  $('explain').textContent=done?(practice?'Practice is complete. Your run is excluded from study results.':'This session has been saved on this computer. Your typed responses have been discarded.'):'No results were saved.'
+  return
+ }
+ $('progress').hidden=false;$('counter').textContent='Story '+state.index+' of '+state.total+'  /  '+state.role
+ $('meter').style.width=(state.index/state.total*100)+'%'
+ $(state.phase).hidden=false;
+ if(state.phase==='read'){
+  $('task').textContent='After reading: '+task[state.role]
+  const byline=document.createElement('div');byline.className='label';byline.textContent=state.topic.replace('_',' ')+' · '+state.day;
+  const h=document.createElement('h2');h.textContent=state.title;$('article').append(byline,h)
+  for(let s of state.paragraphs){let p=document.createElement('p');p.textContent=s;$('article').append(p)}
+  $('article').scrollTop=0;visible=state.paragraphs.map(()=>0);start=prev=performance.now();
+  interval=setInterval(tick,150);tick()
+ }else{
+  const solve=state.role==='solve',choose=state.role==='choose'
+  $('type').textContent=task[state.role]
+  $('question').textContent=solve?state.clue:choose?'Which words would you put in a crossword?':'What do you remember?'
+  $('prompt').textContent=solve?'Enter a single word that fits the pattern.':choose?'Separate up to three words with spaces. Use 3–9 letters per word.':'Write up to three short facts in your own words. Avoid personal details.'
+  if(solve)for(let ch of state.mask){let b=document.createElement('span');b.className='letter'+(ch==='.'?'':' given');b.textContent=ch==='.'?'':ch;$('pattern').append(b)}
+  $('response').rows=solve?1:3;$('response').maxLength=solve?state.mask.length:500;
+  $('send').textContent=state.index===state.total?'Finish':'Next story →'
+  $('response').focus()
+ }
+}
+function tick(){
+ let now=performance.now(),left=Math.max(0,state.seconds-(now-start)/1000)
+ $('timer').textContent=Math.ceil(left)+' s'
+ if(!document.hidden){
+ let outer=$('article').getBoundingClientRect()
+ let top=Math.max(outer.top,0),bottom=Math.min(outer.bottom,innerHeight)
+ $('article').querySelectorAll('p').forEach((p,i)=>{
+ let b=p.getBoundingClientRect()
+ if(Math.min(b.bottom,bottom)-Math.max(b.top,top)>=Math.min(b.height/2,90))visible[i]+=Math.min(250,now-prev)
+ })}
+ prev=now;if(left<=0){clearInterval(interval);finishRead()}
+}
+function finishRead(){clearInterval(interval);post('/next',{dwell:visible.map(x=>Math.min(45000,Math.round(x)))})}
+$('begin').onclick=()=>post('/begin',{consent:$('consent').checked})
+$('end').onclick=()=>post('/discard')
+$('ready').onclick=finishRead;
+$('skip').onclick=()=>post('/next',{response:''})
+$('form').onsubmit=e=>{e.preventDefault();let response=$('response').value.trim();if(!response){$('status').textContent='Enter a response or choose Skip.';return}post('/next',{response})}
+$('restart').onclick=()=>location.reload()
+</script></html>

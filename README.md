@@ -1,4 +1,12 @@
-# Daily crossword engine • second checkpoint
+# Daily news crossword engine
+
+[Clue lab and volunteer study](CLUE_LAB.md) · [Six reader comparisons](results/clue-minilm.csv) · [Which guesses changed?](results/clue-pairs.csv)
+
+The creator reached the three-persona target on four of five development days. Rewriting the clues on the same boards dropped this to one day with the original player. The clue lab tests how much of the score depends on source wording. These are simulated results.
+
+After learning, run **python -B -m daily.contrast** and open **private/contrast/base/index.html**. For a practice reading session run **python -B -m daily.study --practice --open**. Both use only the five development dates.
+
+## Run the assignment
 
 [Recent experiments and limitations](RECENT.md) · [Five-round log](results/recent-learning.json)
 

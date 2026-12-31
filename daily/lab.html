@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crossings · Clue lab</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f4ee;color:#142e39;font:16px/1.45 system-ui;margin:0}main{max-width:1130px;margin:auto;padding:20px 28px}
+header,.line,nav,.answer{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:2px solid #142e39;padding:4px 0 18px}.brand{font:bold 35px Georgia;letter-spacing:-1px}.brand span{color:#b85023}
+.label{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:#23665b;font-weight:700}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia;letter-spacing:-.025em;font-weight:400}h1{font-size:clamp(31px,4vw,46px);line-height:1.08}
+h2{font-size:clamp(22px,2.3vw,28px);line-height:1.24;margin:15px 0 22px;flex:1}
+p,footer{color:#52646b}h1{margin-top:28px}p{margin-top:10px}button,select{background:#fffefa;color:inherit;font:inherit;cursor:pointer;padding:9px 13px;border:1px solid #b9c7bf;border-radius:7px}button{background:#16594e;color:white}button:hover,select:hover{border-color:#226759}
+nav{margin:22px 0 18px}nav div{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}section{border:1px solid #d1d8d3;border-top:4px solid #296559;background:#fffefa;border-radius:12px;padding:22px;display:flex;flex-direction:column}#rewrite{border-top-color:#c48031}
+.answer{padding-top:12px;border-top:1px solid #d5ded7;margin-top:10px;font-size:14px}.guess{font:bold 17px monospace;letter-spacing:1px;color:#954626}.hit{color:#156852}
+.tile{padding:4px 7px;border:1px solid #9cafaf;border-radius:4px;font:16px monospace;letter-spacing:1px}.reveal{background:#ffe4a9;border-color:#be862c}
+#insight{font-size:17px;color:#144136;background:#e0eee4;border-radius:9px;padding:16px 20px;margin:16px 0 25px}a{color:#16594e}.table{overflow:auto}table{font-size:14px;width:100%;border-collapse:collapse;margin-top:12px}td,th{padding:9px;text-align:left;border-bottom:1px solid #ced8d2;white-space:nowrap}th{color:#51686b;font-weight:500}.bar{height:6px;border-radius:8px;background:#dde5e0;display:inline-block;width:78px;vertical-align:middle;margin-left:9px;overflow:hidden}.bar i{height:100%;display:block;background:#157063}tr.active{background:#e0eee4}footer{margin:18px 0;font-size:14px}
+@media(max-width:790px){.grid{grid-template-columns:1fr}main{padding:16px}section{padding:16px}header{gap:5px}select{max-width:100%}.bar{width:40px}nav div{max-width:100%}}
+</style><main>
+<header><div class="brand">Crossings<span>.</span></div><div class="label">Clue lab &nbsp; / &nbsp; December 2026</div></header>
+<h1>What changes when the clue changes?</h1><p>Same answer, same day’s news, same reader. Compare guesses before and after one letter appears.</p>
+<nav><div><select aria-label="Reader" id="reader"></select><select id="fan" aria-label="Persona"></select></div>
+<div><select id="item" aria-label="Puzzle and clue"></select><button id="jump">Next change →</button></div></nav>
+<div class="grid"><section id="gap"></section><section id="rewrite"></section></div>
+<div id="insight" class="line"><span id="callout"></span><a id="article" target="_blank" rel="noopener noreferrer">Check source ↗</a></div>
+<div class="line"><h3>Correct guesses across 120 attempts</h3><div class="label">40 clues × 3 personas</div></div>
+<div class="table"><table><thead><tr><th>Reader</th><th>Original gap</th><th>Rewrite</th><th>Rewrite + letter</th><th>Helped / hurt</th></tr></thead><tbody id="results"></tbody></table></div>
+<footer>Each probe starts fresh. The letter comes from the first crossing along the entry, even when that crossing was never reached in play. These counts differ from live session scores. The rewrites are a fixed editorial test set. No human results are shown.</footer>
+</main>
+<script>
+const [items,tests,summary]=/*DATA*/;
+const $=id=>document.getElementById(id);
+const names={original:'Original matcher',full:'Context · full',lead:'Context · opening',skim:'Context · skim',headlines:'Headlines only',semantic:'Context + MiniLM'};
+const fans={sports_fan:'Sports fan',entertainment_fan:'Entertainment fan',current_affairs_fan:'Current affairs fan'};
+const readers=[...new Set(summary.map(x=>x.reader))];
+readers.forEach(r=>$('reader').add(new Option(names[r],r)));
+Object.keys(fans).forEach(k=>$('fan').add(new Option(fans[k],k)));
+items.forEach((w,i)=>$('item').add(new Option('Dec '+w.day.slice(-2)+'  ·  '+w.id+'  ·  '+w.answer.length+' letters',i)));
+const node=(tag,text,cls='')=>{let e=document.createElement(tag);e.textContent=text;e.className=cls;return e}
+function probe(w,style){return tests.find(t=>t.reader===$('reader').value&&t.persona===$('fan').value&&t.style===style&&t.day===w.day&&t.id===w.id)}
+function nextChange(){
+ let start=+$('item').value;
+ for(let j=1;j<=items.length;j++){
+ let i=(start+j)%items.length,q=items[i],a=probe(q,'clue'),b=probe(q,'rewrite');
+ if(a.plain!==b.plain||b.correct!==b.assisted){$('item').value=i;render();return}
+ }$('item').value=(start+1)%items.length;render()
+}
+function build(section,w,t,tag){
+ const card=$(section);card.replaceChildren(node('div',tag,'label'),node('h2',w[section]));
+ for(let c of [false,true]){
+ let a=node('div','','answer'),g=c?t.crossed:t.plain,mask=c?t.mask:'.'.repeat(t.mask.length);
+ a.append(node('div',c?'One letter':'No letters'),node('span',mask.replaceAll('.','_'),'tile'+(c?' reveal':'')),node('span',(g||'PASS')+(g===w.answer?' ✓':' ×'),'guess'+(g===w.answer?' hit':'')));
+ card.append(a)
+ }}
+function render(){
+ let w=items[+$('item').value],a=probe(w,'clue'),b=probe(w,'rewrite');
+ build('gap',w,a,'Original · source gap');build('rewrite',w,b,'Rewrite · editorial');
+ const outcome=b.correct===b.assisted?(b.correct?'The rewrite was solved without help.':'One letter did not rescue the rewrite.'):(b.assisted?'The crossing rescued the rewrite.':'The crossing displaced a correct guess.')
+ $('callout').textContent=w.answer+'   /   '+outcome;$('article').href=w.url;
+ $('results').replaceChildren()
+ readers.forEach(r=>{
+ const [x,y]=['clue','rewrite'].map(f=>summary.find(e=>e.reader===r&&e.style===f))
+ let tr=node('tr','',r===$('reader').value?'active':'');tr.append(node('td',names[r]));
+ for(let n of [x.unassisted,y.unassisted,y.one_letter]){let td=node('td',n),bar=node('span','','bar'),fill=node('i','');fill.style.width=n/120*100+'%';bar.append(fill);td.append(bar);tr.append(td)}
+ tr.append(node('td',y.helped+' / '+y.harmed));$('results').append(tr)
+ })}
+for(const x of ['reader','fan','item'])$(x).onchange=render;
+$('jump').onclick=nextChange;
+$('reader').value='full';$('fan').value='entertainment_fan';$('item').value=4;render();
+</script></html>

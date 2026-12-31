@@ -1,0 +1,13 @@
+reader,style,probes,unassisted,one_letter,helped,harmed,solved,without_letters,in_band,stopped,days_in_band,unseen
+original,clue,120,92,92,0,0,92,92,12,0,4,0
+original,rewrite,120,64,86,22,0,79,63,7,1,1,2
+full,clue,120,92,95,3,0,94,92,11,0,3,0
+full,rewrite,120,86,95,9,0,93,86,11,0,3,0
+lead,clue,120,83,87,4,0,83,83,11,2,3,0
+lead,rewrite,120,77,87,10,0,83,77,11,2,3,0
+skim,clue,120,86,89,3,0,87,86,10,1,2,0
+skim,rewrite,120,79,89,10,0,87,79,10,1,2,0
+headlines,clue,120,78,81,3,0,78,78,9,2,3,0
+headlines,rewrite,120,72,81,9,0,78,72,9,2,3,0
+semantic,clue,120,92,95,3,0,94,92,11,0,3,0
+semantic,rewrite,120,85,95,10,0,93,85,11,0,3,0
