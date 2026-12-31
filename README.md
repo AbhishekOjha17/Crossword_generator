@@ -1,5 +1,17 @@
 # Daily news crossword engine
 
+**Run the five learning dates** with the [assignment instructions](#run-the-assignment). For a quick demo, open [the offline replay](results/opening-replay.html) from your clone. It works without a model or news download.
+
+## Can changing the first clue unlock two more answers?
+
+With the same sports reader and eight rewritten clues, one route scored 4/8 and another scored 6/8. In the second route DUNNE supplied the U in SOUTH, which supplied the S in INGLIS. Hiding crossings gave 4/8 on both routes. This is a selected development example. The adaptive opening rule tied printed order overall for the full-context reader.
+
+[Read the opening experiment](OPENINGS.md) · [Inspect decisions](results/opening-decisions.json) · [Compare six readers](results/routes-minilm.csv)
+
+[![Two routes on the same December 27 board](design/opening-replay.png)](results/opening-replay.html)
+
+## How sensitive is the evaluator to clue wording?
+
 [Clue lab and volunteer study](CLUE_LAB.md) · [Six reader comparisons](results/clue-minilm.csv) · [Which guesses changed?](results/clue-pairs.csv)
 
 The creator reached the three-persona target on four of five development days. Rewriting the clues on the same boards dropped this to one day with the original player. The clue lab tests how much of the score depends on source wording. These are simulated results.
@@ -81,6 +93,3 @@ Only explicitly listed free model IDs are allowed. The client checks the live ca
 Run python repair.py after the local model comparison. This script reuses cached replies. It tries the last visible, legal word from each phrase. A legal token may still be an editorially poor answer. The main table always uses the original strict criterion.
 
 The archive source and DUC reader labels are attributed to Florian Boudin's preprocessed DUC-2001 repository and Xiaojun Wan and Jianguo Xiao, *Single Document Keyphrase Extraction Using Neighborhood Knowledge*, AAAI 2008. Raw corpus files stay outside Git.
-
-
-

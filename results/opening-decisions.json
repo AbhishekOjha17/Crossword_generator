@@ -1,0 +1,872 @@
+{
+  "metrics": [
+    "first",
+    "through_three",
+    "in_band",
+    "finished"
+  ],
+  "rules": [
+    "printed",
+    "central",
+    "headline",
+    "interest",
+    "bridge",
+    "specialist"
+  ],
+  "rounds": [
+    {
+      "day": "2026-12-22",
+      "trained_on": [],
+      "scores": {
+        "printed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "central": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "headline": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "interest": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "bridge": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "specialist": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "rule": "printed",
+      "picks": {
+        "sports_fan": {
+          "printed": "1A",
+          "central": "1D",
+          "headline": "1D",
+          "interest": "1D",
+          "bridge": "1D",
+          "specialist": "5A",
+          "adaptive": "1A"
+        },
+        "entertainment_fan": {
+          "printed": "1A",
+          "central": "1D",
+          "headline": "1D",
+          "interest": "6A",
+          "bridge": "6A",
+          "specialist": "6A",
+          "adaptive": "1A"
+        },
+        "current_affairs_fan": {
+          "printed": "1A",
+          "central": "1D",
+          "headline": "1D",
+          "interest": "5D",
+          "bridge": "5D",
+          "specialist": "5D",
+          "adaptive": "1A"
+        }
+      },
+      "features": [
+        {
+          "id": "1A",
+          "topic": "entertainment",
+          "headline": true,
+          "degree": 1,
+          "cross_topic": 1
+        },
+        {
+          "id": "1D",
+          "topic": "sports",
+          "headline": true,
+          "degree": 2,
+          "cross_topic": 1
+        },
+        {
+          "id": "2D",
+          "topic": "sports",
+          "headline": true,
+          "degree": 2,
+          "cross_topic": 1
+        },
+        {
+          "id": "3D",
+          "topic": "entertainment",
+          "headline": true,
+          "degree": 1,
+          "cross_topic": 1
+        },
+        {
+          "id": "4A",
+          "topic": "sports",
+          "headline": true,
+          "degree": 2,
+          "cross_topic": 0
+        },
+        {
+          "id": "5A",
+          "topic": "sports",
+          "headline": false,
+          "degree": 2,
+          "cross_topic": 2
+        },
+        {
+          "id": "5D",
+          "topic": "current_affairs",
+          "headline": true,
+          "degree": 2,
+          "cross_topic": 2
+        },
+        {
+          "id": "6A",
+          "topic": "entertainment",
+          "headline": true,
+          "degree": 2,
+          "cross_topic": 2
+        }
+      ],
+      "feedback": {
+        "printed": [
+          3,
+          9,
+          0,
+          3
+        ],
+        "central": [
+          3,
+          9,
+          0,
+          3
+        ],
+        "headline": [
+          3,
+          9,
+          0,
+          3
+        ],
+        "interest": [
+          3,
+          8,
+          0,
+          3
+        ],
+        "bridge": [
+          3,
+          8,
+          0,
+          3
+        ],
+        "specialist": [
+          3,
+          8,
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "day": "2026-12-23",
+      "trained_on": [
+        "2026-12-22"
+      ],
+      "scores": {
+        "printed": [
+          3,
+          9,
+          0,
+          3
+        ],
+        "central": [
+          3,
+          9,
+          0,
+          3
+        ],
+        "headline": [
+          3,
+          9,
+          0,
+          3
+        ],
+        "interest": [
+          3,
+          8,
+          0,
+          3
+        ],
+        "bridge": [
+          3,
+          8,
+          0,
+          3
+        ],
+        "specialist": [
+          3,
+          8,
+          0,
+          3
+        ]
+      },
+      "rule": "printed",
+      "picks": {
+        "sports_fan": {
+          "printed": "1A",
+          "central": "1A",
+          "headline": "1A",
+          "interest": "1A",
+          "bridge": "1A",
+          "specialist": "7A",
+          "adaptive": "1A"
+        },
+        "entertainment_fan": {
+          "printed": "1A",
+          "central": "1A",
+          "headline": "1A",
+          "interest": "2D",
+          "bridge": "2D",
+          "specialist": "8A",
+          "adaptive": "1A"
+        },
+        "current_affairs_fan": {
+          "printed": "1A",
+          "central": "1A",
+          "headline": "1A",
+          "interest": "6A",
+          "bridge": "6A",
+          "specialist": "5D",
+          "adaptive": "1A"
+        }
+      },
+      "features": [
+        {
+          "id": "1A",
+          "topic": "sports",
+          "headline": true,
+          "degree": 2,
+          "cross_topic": 1
+        },
+        {
+          "id": "2D",
+          "topic": "entertainment",
+          "headline": true,
+          "degree": 2,
+          "cross_topic": 2
+        },
+        {
+          "id": "3D",
+          "topic": "sports",
+          "headline": false,
+          "degree": 1,
+          "cross_topic": 0
+        },
+        {
+          "id": "4D",
+          "topic": "entertainment",
+          "headline": true,
+          "degree": 2,
+          "cross_topic": 2
+        },
+        {
+          "id": "5D",
+          "topic": "current_affairs",
+          "headline": false,
+          "degree": 2,
+          "cross_topic": 2
+        },
+        {
+          "id": "6A",
+          "topic": "current_affairs",
+          "headline": true,
+          "degree": 2,
+          "cross_topic": 2
+        },
+        {
+          "id": "7A",
+          "topic": "sports",
+          "headline": false,
+          "degree": 2,
+          "cross_topic": 2
+        },
+        {
+          "id": "8A",
+          "topic": "entertainment",
+          "headline": false,
+          "degree": 1,
+          "cross_topic": 1
+        }
+      ],
+      "feedback": {
+        "printed": [
+          3,
+          7,
+          3,
+          3
+        ],
+        "central": [
+          3,
+          7,
+          3,
+          3
+        ],
+        "headline": [
+          3,
+          7,
+          3,
+          3
+        ],
+        "interest": [
+          3,
+          8,
+          3,
+          3
+        ],
+        "bridge": [
+          3,
+          8,
+          3,
+          3
+        ],
+        "specialist": [
+          3,
+          5,
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "day": "2026-12-24",
+      "trained_on": [
+        "2026-12-22",
+        "2026-12-23"
+      ],
+      "scores": {
+        "printed": [
+          6,
+          16,
+          3,
+          6
+        ],
+        "central": [
+          6,
+          16,
+          3,
+          6
+        ],
+        "headline": [
+          6,
+          16,
+          3,
+          6
+        ],
+        "interest": [
+          6,
+          16,
+          3,
+          6
+        ],
+        "bridge": [
+          6,
+          16,
+          3,
+          6
+        ],
+        "specialist": [
+          6,
+          13,
+          3,
+          6
+        ]
+      },
+      "rule": "printed",
+      "picks": {
+        "sports_fan": {
+          "printed": "1A",
+          "central": "6A",
+          "headline": "6A",
+          "interest": "1A",
+          "bridge": "1A",
+          "specialist": "7D",
+          "adaptive": "1A"
+        },
+        "entertainment_fan": {
+          "printed": "1A",
+          "central": "6A",
+          "headline": "6A",
+          "interest": "6A",
+          "bridge": "6A",
+          "specialist": "5D",
+          "adaptive": "1A"
+        },
+        "current_affairs_fan": {
+          "printed": "1A",
+          "central": "6A",
+          "headline": "6A",
+          "interest": "2D",
+          "bridge": "2D",
+          "specialist": "8A",
+          "adaptive": "1A"
+        }
+      },
+      "features": [
+        {
+          "id": "1A",
+          "topic": "sports",
+          "headline": true,
+          "degree": 1,
+          "cross_topic": 1
+        },
+        {
+          "id": "2D",
+          "topic": "current_affairs",
+          "headline": true,
+          "degree": 2,
+          "cross_topic": 2
+        },
+        {
+          "id": "3D",
+          "topic": "sports",
+          "headline": true,
+          "degree": 1,
+          "cross_topic": 1
+        },
+        {
+          "id": "4D",
+          "topic": "sports",
+          "headline": true,
+          "degree": 1,
+          "cross_topic": 1
+        },
+        {
+          "id": "5D",
+          "topic": "entertainment",
+          "headline": false,
+          "degree": 2,
+          "cross_topic": 1
+        },
+        {
+          "id": "6A",
+          "topic": "entertainment",
+          "headline": true,
+          "degree": 5,
+          "cross_topic": 4
+        },
+        {
+          "id": "7D",
+          "topic": "sports",
+          "headline": false,
+          "degree": 1,
+          "cross_topic": 1
+        },
+        {
+          "id": "8A",
+          "topic": "current_affairs",
+          "headline": false,
+          "degree": 1,
+          "cross_topic": 1
+        }
+      ],
+      "feedback": {
+        "printed": [
+          3,
+          9,
+          2,
+          3
+        ],
+        "central": [
+          3,
+          9,
+          2,
+          3
+        ],
+        "headline": [
+          3,
+          9,
+          2,
+          3
+        ],
+        "interest": [
+          3,
+          9,
+          2,
+          3
+        ],
+        "bridge": [
+          3,
+          9,
+          2,
+          3
+        ],
+        "specialist": [
+          3,
+          8,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "day": "2026-12-27",
+      "trained_on": [
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24"
+      ],
+      "scores": {
+        "printed": [
+          9,
+          25,
+          5,
+          9
+        ],
+        "central": [
+          9,
+          25,
+          5,
+          9
+        ],
+        "headline": [
+          9,
+          25,
+          5,
+          9
+        ],
+        "interest": [
+          9,
+          25,
+          5,
+          9
+        ],
+        "bridge": [
+          9,
+          25,
+          5,
+          9
+        ],
+        "specialist": [
+          9,
+          21,
+          5,
+          9
+        ]
+      },
+      "rule": "printed",
+      "picks": {
+        "sports_fan": {
+          "printed": "1D",
+          "central": "5A",
+          "headline": "6D",
+          "interest": "6D",
+          "bridge": "2A",
+          "specialist": "5A",
+          "adaptive": "1D"
+        },
+        "entertainment_fan": {
+          "printed": "1D",
+          "central": "5A",
+          "headline": "6D",
+          "interest": "3D",
+          "bridge": "3D",
+          "specialist": "8A",
+          "adaptive": "1D"
+        },
+        "current_affairs_fan": {
+          "printed": "1D",
+          "central": "5A",
+          "headline": "6D",
+          "interest": "1D",
+          "bridge": "1D",
+          "specialist": "4D",
+          "adaptive": "1D"
+        }
+      },
+      "features": [
+        {
+          "id": "1D",
+          "topic": "current_affairs",
+          "headline": true,
+          "degree": 2,
+          "cross_topic": 2
+        },
+        {
+          "id": "2A",
+          "topic": "sports",
+          "headline": true,
+          "degree": 2,
+          "cross_topic": 2
+        },
+        {
+          "id": "3D",
+          "topic": "entertainment",
+          "headline": true,
+          "degree": 2,
+          "cross_topic": 2
+        },
+        {
+          "id": "4D",
+          "topic": "current_affairs",
+          "headline": false,
+          "degree": 1,
+          "cross_topic": 1
+        },
+        {
+          "id": "5A",
+          "topic": "sports",
+          "headline": false,
+          "degree": 3,
+          "cross_topic": 2
+        },
+        {
+          "id": "6D",
+          "topic": "sports",
+          "headline": true,
+          "degree": 3,
+          "cross_topic": 1
+        },
+        {
+          "id": "7A",
+          "topic": "sports",
+          "headline": true,
+          "degree": 2,
+          "cross_topic": 1
+        },
+        {
+          "id": "8A",
+          "topic": "entertainment",
+          "headline": false,
+          "degree": 1,
+          "cross_topic": 1
+        }
+      ],
+      "feedback": {
+        "printed": [
+          2,
+          8,
+          3,
+          3
+        ],
+        "central": [
+          1,
+          6,
+          3,
+          3
+        ],
+        "headline": [
+          3,
+          7,
+          3,
+          3
+        ],
+        "interest": [
+          2,
+          8,
+          3,
+          3
+        ],
+        "bridge": [
+          2,
+          8,
+          3,
+          3
+        ],
+        "specialist": [
+          3,
+          8,
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "day": "2026-12-28",
+      "trained_on": [
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-27"
+      ],
+      "scores": {
+        "printed": [
+          11,
+          33,
+          8,
+          12
+        ],
+        "central": [
+          10,
+          31,
+          8,
+          12
+        ],
+        "headline": [
+          12,
+          32,
+          8,
+          12
+        ],
+        "interest": [
+          11,
+          33,
+          8,
+          12
+        ],
+        "bridge": [
+          11,
+          33,
+          8,
+          12
+        ],
+        "specialist": [
+          12,
+          29,
+          8,
+          12
+        ]
+      },
+      "rule": "headline",
+      "picks": {
+        "sports_fan": {
+          "printed": "1A",
+          "central": "5D",
+          "headline": "6A",
+          "interest": "1A",
+          "bridge": "1A",
+          "specialist": "4D",
+          "adaptive": "6A"
+        },
+        "entertainment_fan": {
+          "printed": "1A",
+          "central": "5D",
+          "headline": "6A",
+          "interest": "2D",
+          "bridge": "2D",
+          "specialist": "5D",
+          "adaptive": "6A"
+        },
+        "current_affairs_fan": {
+          "printed": "1A",
+          "central": "5D",
+          "headline": "6A",
+          "interest": "6A",
+          "bridge": "6A",
+          "specialist": "8A",
+          "adaptive": "6A"
+        }
+      },
+      "features": [
+        {
+          "id": "1A",
+          "topic": "sports",
+          "headline": true,
+          "degree": 1,
+          "cross_topic": 1
+        },
+        {
+          "id": "2D",
+          "topic": "entertainment",
+          "headline": true,
+          "degree": 2,
+          "cross_topic": 2
+        },
+        {
+          "id": "3D",
+          "topic": "sports",
+          "headline": true,
+          "degree": 1,
+          "cross_topic": 1
+        },
+        {
+          "id": "4D",
+          "topic": "sports",
+          "headline": false,
+          "degree": 1,
+          "cross_topic": 1
+        },
+        {
+          "id": "5D",
+          "topic": "entertainment",
+          "headline": false,
+          "degree": 3,
+          "cross_topic": 2
+        },
+        {
+          "id": "6A",
+          "topic": "current_affairs",
+          "headline": true,
+          "degree": 3,
+          "cross_topic": 3
+        },
+        {
+          "id": "7A",
+          "topic": "entertainment",
+          "headline": true,
+          "degree": 1,
+          "cross_topic": 0
+        },
+        {
+          "id": "8A",
+          "topic": "current_affairs",
+          "headline": false,
+          "degree": 2,
+          "cross_topic": 2
+        }
+      ],
+      "feedback": {
+        "printed": [
+          3,
+          9,
+          3,
+          3
+        ],
+        "central": [
+          1,
+          7,
+          3,
+          3
+        ],
+        "headline": [
+          3,
+          9,
+          3,
+          3
+        ],
+        "interest": [
+          3,
+          9,
+          3,
+          3
+        ],
+        "bridge": [
+          3,
+          9,
+          3,
+          3
+        ],
+        "specialist": [
+          3,
+          6,
+          3,
+          3
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Crossings · Opening replay</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132e38;--sub:#486269;--green:#166453;--paper:#f7f5ee;--gold:#ffda84;--hair:#c9d3ce;--rust:#a03c22}
+body{margin:0;color:var(--ink);font:16px/1.45 system-ui,sans-serif;background:var(--paper)}
+main{max-width:1170px;margin:auto;padding:19px 26px}
+h1,h2,p{margin:0}header,.line,.tools,.pick,.facts,.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:2px solid;padding-bottom:12px}
+.brand{font:bold 34px Georgia;letter-spacing:-1px}.brand i{color:var(--rust)}
+.tag,label{color:var(--green);font-weight:750;letter-spacing:1.25px;font-size:11px;text-transform:uppercase}
+h1{font:clamp(32px,4vw,45px)/1.15 Georgia;letter-spacing:-.03em;margin:20px 0 6px}
+p,footer{color:var(--sub)}.tools{margin:19px 0}.pick{justify-content:flex-start}
+button,select{background:#fffefa;border:1px solid #aabcb6;border-radius:7px;color:var(--ink);padding:9px 12px;cursor:pointer;font:inherit;font-size:15px;max-width:100%}
+button:hover,select:hover{border-color:var(--green);background:#f1f8f1}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d17d24;outline-offset:3px}
+#example{background:var(--green);color:white}.controls{background:#e2ede7;border-radius:9px;padding:10px 14px;margin-bottom:15px}.controls button{font-size:19px;padding:3px 13px}
+#turn{accent-color:var(--green);flex:1;min-width:80px;cursor:pointer}#step{font-weight:bold;min-width:90px;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+article{background:#fffefa;border:1px solid var(--hair);border-top:4px solid var(--ink);border-radius:11px;padding:17px}
+article:last-child{border-top-color:var(--green)}.points{font:bold 25px Georgia}
+.field{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,.85fr);gap:15px;margin-top:16px}
+.board{display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);gap:1px;border:3px solid var(--ink);background:var(--ink);aspect-ratio:1;width:100%;align-self:center;border-radius:4px;overflow:hidden}
+.cell{background:#f0eee7;position:relative;display:grid;place-items:center;font:700 clamp(12px,1.35vw,17px) monospace}
+.cell small{position:absolute;font:9px system-ui;top:0;left:1px}.done{background:#cce6d8}.current{background:var(--gold)}.letter{background:#12624f;color:white}.void{background:var(--ink)}
+.list{display:grid;gap:3px;grid-template-rows:repeat(8,1fr)}
+.list button{border-color:transparent;background:#f2f4f0;border-radius:4px;display:flex;gap:6px;align-items:center;justify-content:space-between;font:600 13px monospace;padding:4px 7px;color:var(--sub)}
+.list button.chosen{border-color:#b48127;background:#fff1ca}.list button:hover{border-color:#78968e}
+.list button.future{background:#faf9f5;color:#697978}.list .hit{color:var(--green)}.list .miss{color:var(--rust)}
+.detail{margin:15px 0 10px;background:#f6f5f0;padding:13px 14px;border-radius:7px;min-height:158px}
+h2{font:21px/1.22 Georgia;margin:6px 0 10px}
+.detail p{font-size:14px}.facts{font-size:13px;color:var(--sub);padding-top:3px}
+#notes{border-top:1px solid var(--hair);margin:17px 0 8px;padding-top:13px;font-size:15px}
+footer{font-size:13px;padding-bottom:12px}
+@media(max-width:960px){.field{grid-template-columns:1fr}.list{grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr)}.cell{font-size:18px}}
+@media(max-width:735px){main{padding:15px}.cards{grid-template-columns:1fr}.controls{position:sticky;top:0;z-index:2;gap:7px;padding:8px}article{padding:13px}.controls button{padding:3px 9px}.brand{font-size:29px}#step{font-size:14px}.detail{min-height:0}.list button{font-size:12px}.pick{gap:7px}}
+</style>
+<main>
+<header><div class="brand">Crossings<i>.</i></div><div class="tag">Opening replay &nbsp; / &nbsp; December 2026</div></header>
+<h1>How much does the first clue matter?</h1>
+<p>Compare two routes through one crossword. Only the starting clue changes. Select a guess to inspect its crossings.</p>
+<div class="tools">
+<div class="pick"><select aria-label="Date" id="day"></select><select aria-label="Reader" id="reader"></select><select aria-label="Persona" id="fan"></select></div>
+<button id="example">Show the two-letter chain</button>
+</div>
+<div class="controls">
+<button aria-label="Previous turn" id="prev">←</button><span id="step"></span><input id="turn" type="range" min="1" max="8" value="4" aria-label="Turn"><button id="next" aria-label="Next turn">→</button>
+</div>
+<div class="cards" id="cards"></div>
+<p id="notes"></p>
+<footer>Development simulation with editorial rewrites. Each reader tries a clue once. Confirmed crossings determine priority, with printed order breaking ties. Gold marks the current entry. Dark green marks letters already earned inside it. The final score includes later turns. “Without letters” repeats the entire run with letters hidden from the guesser.</footer>
+</main>
+<script>
+const days=/*REPLAY*/;
+const $=id=>document.getElementById(id);
+const names={full:'Full context',original:'Original matcher',lead:'Opening 100 words',skim:'Skim 100 words',headlines:'Headlines only',semantic:'Context + MiniLM'};
+const fans={sports_fan:'Sports fan',entertainment_fan:'Entertainment fan',current_affairs_fan:'Current affairs fan'};
+const make=(tag,cls,text)=>{let el=document.createElement(tag);el.className=cls;if(text!==undefined)el.textContent=text;return el};
+days.forEach((d,i)=>$('day').add(new Option('Dec '+d.action.day.slice(-2),i)));
+Object.keys(days[0].routes).forEach(k=>$('reader').add(new Option(names[k],k)));
+Object.entries(fans).forEach(([k,v])=>$('fan').add(new Option(v,k)));
+let starts=[];
+function cells(w){return [...w.answer].map((_,i)=>(w.row-1)*9+w.col-1+i*(w.direction==='across'?1:9))}
+function grid(entries,trace,n){
+ const board=make('div','board'),tiles=Array.from({length:81},()=>make('div','cell void'));
+ board.setAttribute('aria-hidden','true');
+ for(let w of entries){let pos=cells(w);for(let j of pos)tiles[j].className='cell';
+ if(!tiles[pos[0]].childNodes.length)tiles[pos[0]].append(make('small','',w.id.slice(0,-1)))}
+ const filled=new Set();
+ trace.slice(0,n).forEach((e,i)=>{
+  let w=entries.find(w=>w.id===e.id);
+  cells(w).forEach((j,k)=>{
+   if(i===n-1)tiles[j].classList.add(filled.has(j)?'letter':'current');
+   if(e.correct&&!filled.has(j)){
+    if(i!==n-1)tiles[j].classList.add('done');
+    tiles[j].append(w.answer[k]);filled.add(j)
+   }
+  })
+ });
+ board.append(...tiles);return board
+}
+function card(d,paths,idx,n){
+ const [control,stopped,keys]=paths[starts[idx]],trace=keys.map(k=>d.events[k]),total=trace.filter(e=>e.correct).length;
+ const el=make('article',''),head=make('div','line'),pick=make('div','pick');
+ const label=make('label','',idx?'Route B':'Route A'),select=make('select','');label.htmlFor=select.id='route'+idx;
+ d.entries.forEach(w=>select.add(new Option(w.id+' · '+w.answer,w.id)));select.value=starts[idx];
+ select.onchange=()=>{starts[idx]=select.value;render();$(select.id).focus()};
+ pick.append(label,select);head.append(pick,make('span','points','Final '+total+'/8'));el.append(head);
+ const field=make('div','field'),list=make('div','list');
+ trace.forEach((e,i)=>{
+  const b=make('button',i===n-1?'chosen':i>=n?'future':'');
+  b.append(make('span','',String(i+1)+' · '+e.id),make('span',i>=n?'':e.correct?'hit':'miss',i>=n?'···':(e.guess||'PASS')+(e.correct?' ✓':' ×')));
+  b.onclick=()=>{setTurn(i+1);$('turn').focus()};list.append(b)
+ });
+ if(trace.length<8)list.append(make('span','tag','Stopped after '+trace.length));
+ field.append(grid(d.entries,trace,n),list);el.append(field);
+ const e=trace[n-1],text=make('div','detail');
+ if(!e){text.append(make('h2','','Reader stopped after '+trace.length+' attempts.'),make('p','','The remaining clues were never tried.'))}
+ else{
+  const w=d.entries.find(t=>t.id===e.id);
+  text.append(make('div','tag',e.id+'  /  '+e.mask.replaceAll('.','_')+'  /  '+(e.correct?'Solved':'Missed')),make('h2','',w.rewrite));
+  const parents=Object.entries(e.credit).filter(([id,c])=>c>0).map(([id,c])=>id+' '+d.entries.find(w=>w.id===id).answer+(c<1?' ('+Math.round(c*100)+'%)':''));
+  const message={independent:'Solved even with all crossing letters hidden.',competing:'The answer was in view. Another word ranked higher.',absent:'The answer is absent from this reader’s text.',pass:'The answer was in view, but the reader returned no guess.',rescued:'Hiding crossings changes '+e.guess+' to '+(e.blank||'a pass')+'. Credit goes to '+parents.join(' and ')+'.'};
+  text.append(make('p','',message[e.outcome]+(e.correct?'':' Answer: '+w.answer+'.')))
+ }
+ const foot=make('div','facts');
+ foot.append(make('span','','Solved so far · '+trace.slice(0,n).filter(e=>e.correct).length),
+  make('span','','Without letters · '+control+'/8'),make('span','','Rescued · '+trace.filter(e=>e.delta>0).length));
+ el.append(text,foot);return el
+}
+function render(){
+ const d=days[+$('day').value],p=$('fan').value,paths=d.routes[$('reader').value][p],n=+$('turn').value;
+ $('step').textContent='Turn '+n+' of 8';$('prev').disabled=n===1;$('next').disabled=n===8;
+ $('cards').replaceChildren(card(d,paths,0,n),card(d,paths,1,n));
+ const results=Object.values(paths).map(r=>r[2].filter(k=>d.events[k].correct).length);
+ const lo=Math.min(...results),hi=Math.max(...results),a=d.action;
+ $('notes').textContent=(lo===hi?'Every starting clue finishes at '+lo+'/8.':'Across all eight starts, the final score ranges from '+lo+' to '+hi+' out of 8.')+' The adaptive rule picked '+a.picks[p].adaptive+' using '+(a.trained_on.length?'the '+a.rule+' rule after '+a.trained_on.length+' earlier development day'+(a.trained_on.length===1?'':'s'):'printed order on day one')+'. Its feedback comes only from full-context rewrites.'
+}
+function setTurn(i){$('turn').value=i;render()}
+function reset(){const d=days[+$('day').value],p=d.action.picks[$('fan').value];starts=[p.printed,[p.interest,p.headline,p.central,d.entries[1].id].find(v=>v!==p.printed)];render()}
+function example(){$('day').value=days.findIndex(d=>d.action.day.endsWith('-27'));$('reader').value='original';$('fan').value='sports_fan';starts=['5A','7A'];setTurn(4)}
+$('day').onchange=reset;$('reader').onchange=render;$('fan').onchange=reset;
+$('prev').onclick=()=>setTurn(+$('turn').value-1);$('next').onclick=()=>setTurn(+$('turn').value+1);
+$('turn').oninput=render;$('example').onclick=example;example()
+</script></html>
