@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crossings • Daily news lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ef;color:#142e39;font:16px/1.5 system-ui,sans-serif}main{max-width:1120px;padding:20px 32px 48px;margin:auto}header,.line,nav,form{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:2px solid;padding:8px 0 18px}h1,h2,p{margin:0}h1{font:700 36px Georgia;letter-spacing:-1px}h2{font:normal 28px/1.2 Georgia}small,.label{color:#536872;font-size:13px}.label{font-weight:700;text-transform:uppercase;letter-spacing:1.6px}nav{margin:24px 0 16px}button,select,input{border:1px solid #bec9c7;border-radius:8px;background:white;padding:11px 15px;font:inherit;color:inherit;cursor:pointer}button:hover,select:hover{border-color:#047561}button.on,button.action{background:#135b50;color:white;border-color:#135b50}button:disabled{cursor:default;opacity:.55}article{display:grid;grid-template-columns:1fr 1.14fr;gap:36px}.board{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;border:4px solid #152e38;background:#152e38;border-radius:7px;overflow:hidden}.sq,.block{position:relative;display:grid;place-items:center;aspect-ratio:1;font:bold clamp(15px,2vw,27px) Georgia;padding:0;border:0;border-radius:0}.sq span{position:absolute;left:3px;top:1px;font:10px system-ui}.hi{background:#ffd88a}.done{color:#136b57;background:#cef1df}.card{padding:22px 24px;background:#fff;border:1px solid #dddeda;border-radius:14px;margin-bottom:16px}form{margin:18px 0 9px}input{letter-spacing:4px;width:55%;flex:1;text-transform:uppercase}#clue{margin-top:10px;min-height:68px}#feedback{font-size:14px;color:#106553;min-height:24px}.list{max-height:220px;overflow:auto}.list button{text-align:left;border:0;border-bottom:1px solid #e9eeeb;background:white;width:100%;font-size:14px;padding:8px 5px;border-radius:0;display:flex;gap:12px}.list button b{min-width:28px}.list button.selected{background:#fff2d6}a{color:#046957}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{padding:7px;text-align:center;border-bottom:1px solid #e3e9e6}th:first-child,td:first-child{text-align:left}th{font-size:13px}.good{background:#dcf3e6}#panel{margin-top:24px}#trace{margin:15px 0}#trace input{width:100%;accent-color:#116759}.hidden{display:none}#source{display:block;margin-top:10px;font-size:14px}.stack{margin:12px 0}#mask{letter-spacing:6px;font-weight:600;margin-top:15px}#under{margin-top:9px} .quiet{color:#586b73}footer{font-size:13px;color:#596c75}
+@media(max-width:780px){article{grid-template-columns:1fr;gap:18px}main{padding:14px}h1{font-size:30px}.card{padding:14px}.sq span{font-size:9px}th,td{font-size:12px;padding:5px}.board{max-width:460px;margin:auto}nav{margin:12px 0}button,select{padding:8px;font-size:14px}}
+</style>
+<main><header><h1>Crossings<span style="color:#d27737">.</span></h1><div class="label">News crossword &nbsp; / &nbsp; Development lab</div><select id="day" aria-label="Article date"></select></header>
+<nav><div><button id="play" class="on">Play</button> <button id="watch">Replay a reader</button></div><div id="status"></div></nav>
+<article><div><div id="board" class="board"></div><p id="under" class="quiet">Select a square or a clue. Select a crossing again to switch direction.</p></div>
+<div><div class="card"><div class="line"><div class="label" id="topic"></div><button id="next">Next clue →</button></div><h2 id="clue"></h2><div id="mask"></div>
+<form id="entry"><input id="answer" autocomplete="off" autocapitalize="characters" aria-label="Your answer"><button class="action">Check</button></form>
+<div id="trace" class="hidden"><select id="reader" aria-label="Reader"><option>Sports</option><option>Entertainment</option><option>Current affairs</option></select><input type="range" id="step" min="1" value="1" aria-label="Attempt number"></div><div id="feedback" aria-live="polite"></div><a target="_blank" rel="noopener noreferrer" id="source"></a></div>
+<div class="label stack">Eight clues · one shared board</div><div class="list" id="list"></div></div></article>
+<div class="card" id="panel"><div class="line"><h2>What changed?</h2><small id="stats"></small></div><p class="stack" id="decision"></p><table><thead><tr><th>Experiment</th><th>Sports</th><th>Entertainment</th><th>Current affairs</th></tr></thead><tbody id="scores"></tbody></table>
+<small>Green means 5 or 6 solves. The original creator may choose another board. Reading comparisons keep the selected board fixed. Only the full reader updates the creator.</small></div>
+<footer>Local review copy • Contains the answer key. Playback uses recorded attempts. Personal play stays in this tab. Stories from The Guardian, dated in UTC. Skimming is a simulation.</footer></main>
+<script>
+const data=/*SNAPSHOT*/;
+const $=id=>document.getElementById(id),progress=data.map(()=>new Set());
+let item,words,active=0,watch=false;
+const pos=w=>Array.from(w.answer,(_,i)=>(w.row-1)*9+w.col-1+i*(w.direction==='down'?9:1))
+const label=w=>w.id+' · '+w.topic.replace('_',' ')+' · '+w.answer.length+' letters'
+function show(){
+ let solved=progress[$('day').selectedIndex],letters={},event;
+ $('feedback').textContent='';
+ if(watch){
+  let play=item.puzzle.plays[$('reader').selectedIndex],events=item.audit.traces[play.persona];
+  $('step').max=events.length;let n=+$('step').value; event=events[n-1];
+  active=words.findIndex(w=>w.id===event.word);
+  solved=new Set(events.slice(0,n-1).filter(e=>e.correct).map(e=>e.word))
+  $('feedback').textContent='Guess '+(event.guess||'pass')+' · '+(event.correct?'correct':'miss')+' · streak '+event.streak+(n===events.length&&play.gave_up?' · stopped':'')
+  $('status').textContent='Before attempt '+n+' of '+events.length+' · '+play.words_solved+' final solves'
+ }else $('status').textContent=solved.size===8?'Complete!':solved.size+' / 8 solved';
+ for(let w of words)if(solved.has(w.id))pos(w).forEach((k,i)=>letters[k]=w.answer[i]);
+ let w=words[active],selected=pos(w)
+ $('topic').textContent=label(w);$('clue').textContent=w.clue;
+ $('mask').textContent=selected.map(k=>letters[k]||'_').join(' ');
+ $('board').replaceChildren();$('list').replaceChildren()
+ for(let i=0;i<81;i++){
+  let indexes=words.map((q,k)=>pos(q).includes(i)?k:-1).filter(k=>k>=0)
+  let b=document.createElement(indexes.length?'button':'div');b.className=indexes.length?'sq':'block';
+  if(indexes.length){b.textContent=letters[i]||''; b.setAttribute('aria-label',indexes.map(j=>words[j].id).join(' / '))
+   if(letters[i])b.classList.add('done');if(selected.includes(i))b.classList.add('hi');
+   let starter=indexes.find(j=>pos(words[j])[0]===i)
+   if(starter!==undefined){let num=document.createElement('span');num.textContent=words[starter].id.slice(0,-1);b.append(num)}
+   b.onclick=()=>{if(!watch)choose(indexes.find(j=>active!==j)??indexes[0])}
+  } $('board').append(b)
+ }
+ words.forEach((v,i)=>{let b=document.createElement('button'),tag=document.createElement('b');tag.textContent=v.id;b.append(tag,(solved.has(v.id)?'✓ ':'')+v.clue);if(i===active)b.className='selected';b.onclick=()=>{if(!watch)choose(i)};$('list').append(b)})
+ $('answer').maxLength=w.answer.length;$('answer').value=''; $('answer').disabled=solved.has(w.id);
+ let a=$('source');a.textContent=(solved.has(w.id)||watch)?'Read source ↗  '+w.source.title:'';a.href=w.source.url;
+ $('entry').classList.toggle('hidden',watch);$('trace').classList.toggle('hidden',!watch);
+ $('play').classList.toggle('on',!watch);$('watch').classList.toggle('on',watch);
+ $('next').textContent=watch?'Next attempt →':'Next clue →'
+}
+function choose(i){active=i;show()}
+function change(){
+ item=data[$('day').selectedIndex];words=item.puzzle.words;let r=item.row
+ $('stats').textContent=r.stories+' stories · '+r.candidates+' candidates · '+r.legal+' legal boards'
+ $('decision').textContent='After this round: '+r.decision+'. '+r.headlines+' of 8 clues use headlines.'
+ $('scores').replaceChildren()
+ for(let [k,arr] of Object.entries({'Initial creator':r.baseline,'Selected board':r.scores,'Opening only':r.research.lead,'Simulated skim':r.research.skim,'No letters':r.research.no_letters})){
+ let tr=document.createElement('tr');for(let v of [k,...arr]){let td=document.createElement('td');td.textContent=v;if([5,6].includes(v))td.className='good';tr.append(td)}$('scores').append(tr)}
+ $('step').value=1;choose(0)
+}
+$('entry').onsubmit=e=>{e.preventDefault();let w=words[active];if($('answer').value.trim().toUpperCase()===w.answer){progress[$('day').selectedIndex].add(w.id);show();$('feedback').textContent='Correct · '+w.answer}else $('feedback').textContent='Try another crossing.'}
+$('next').onclick=()=>{if(watch){$('step').value=+$('step').value%+$('step').max+1;show()}else choose((active+1)%8)}
+$('play').onclick=()=>{watch=false;show()};$('watch').onclick=()=>{watch=true;show()};$('reader').onchange=()=>{$('step').value=1;show()};$('step').oninput=show;
+data.forEach(x=>$('day').add(new Option(x.row.day)));$('day').onchange=change;change()
+</script></html>

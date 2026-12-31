@@ -1,3 +1,15 @@
+# Daily crossword engine • second checkpoint
+
+[Recent experiments and limitations](RECENT.md) · [Five-round log](results/recent-learning.json)
+
+From this folder install the dependencies with **python -m pip install -r requirements.txt**. Run **python -m daily.engine learn --fetch** to collect five December dates and run the creator, fixed personas, baseline and research replays. Rerun with **python -m daily.engine learn** for offline playback. A fresh download may reflect publisher edits. The private cache is outside Git.
+
+Open **private/december/learn/review.html** in a browser to play or inspect attempts. The review file includes solutions and is intended for local review only. Puzzles, evidence, policy and improvement.jsonl live alongside it. The original checker runs automatically if present. Run **python -B -m unittest** for regression checks.
+
+The separate command **python -m daily.engine final --fetch** uses the last saved policy without updating it on December 29–31. Reserve it until the design is frozen. Do not tune on final data. The brief requires January 1's preceding day. The final output files require editorial inspection before submission.
+
+---
+
 # Dubdub · News crossword experiments
 
 This repository contains the first research checkpoint. It measures how word selection changes with the amount of article text, the reading strategy and the model. It also includes a separate test of how a crossing letter affects a fixed crossword player. Results and limitations are in [REPORT.md](REPORT.md).
@@ -61,4 +73,6 @@ Only explicitly listed free model IDs are allowed. The client checks the live ca
 Run python repair.py after the local model comparison. This script reuses cached replies. It tries the last visible, legal word from each phrase. A legal token may still be an editorially poor answer. The main table always uses the original strict criterion.
 
 The archive source and DUC reader labels are attributed to Florian Boudin's preprocessed DUC-2001 repository and Xiaojun Wan and Jianguo Xiao, *Single Document Keyphrase Extraction Using Neighborhood Knowledge*, AAAI 2008. Raw corpus files stay outside Git.
+
+
 

@@ -1,0 +1,408 @@
+[
+  {
+    "day": "2026-12-22",
+    "snapshot": "bade65bf727efd948571c8b2f212d08c556d86e0f2bd4cbd705b3c2c22e3668a",
+    "stories": 18,
+    "candidates": 92,
+    "legal": 103,
+    "board": "3d8818585fd8cd12cd05021603b453a805cdfc6344b07ba7df225371c93f2c0a",
+    "changed": false,
+    "scores": [
+      8,
+      7,
+      7
+    ],
+    "baseline": [
+      8,
+      7,
+      7
+    ],
+    "research": {
+      "lead": [
+        7,
+        7,
+        7
+      ],
+      "skim": [
+        7,
+        7,
+        7
+      ],
+      "no_letters": [
+        8,
+        7,
+        7
+      ]
+    },
+    "headlines": 7,
+    "before": {
+      "rule": "editorial",
+      "observed": {
+        "headline": [
+          0,
+          0
+        ],
+        "specialist": [
+          0,
+          0
+        ],
+        "outside": [
+          0,
+          0
+        ]
+      }
+    },
+    "after": {
+      "rule": "minimax",
+      "observed": {
+        "headline": [
+          21,
+          21
+        ],
+        "specialist": [
+          1,
+          1
+        ],
+        "outside": [
+          0,
+          2
+        ]
+      }
+    },
+    "unreached": [
+      0,
+      0,
+      0
+    ],
+    "decision": "Switch from editorial ranking to worst-persona band distance",
+    "forecasts": null
+  },
+  {
+    "day": "2026-12-23",
+    "snapshot": "75948aba27ee6c3055b0fbbc1ce6bcd7693995b0ed94d3df563a2615108e88ef",
+    "stories": 18,
+    "candidates": 61,
+    "legal": 89,
+    "board": "31aee5526a34b5671ad056ab70c72e2452c5a31bdf202ece1ff917bea9ff9e67",
+    "changed": true,
+    "scores": [
+      6,
+      5,
+      5
+    ],
+    "baseline": [
+      7,
+      7,
+      6
+    ],
+    "research": {
+      "lead": [
+        5,
+        4,
+        5
+      ],
+      "skim": [
+        5,
+        4,
+        5
+      ],
+      "no_letters": [
+        6,
+        5,
+        5
+      ]
+    },
+    "headlines": 4,
+    "before": {
+      "rule": "minimax",
+      "observed": {
+        "headline": [
+          21,
+          21
+        ],
+        "specialist": [
+          1,
+          1
+        ],
+        "outside": [
+          0,
+          2
+        ]
+      }
+    },
+    "after": {
+      "rule": "minimax",
+      "observed": {
+        "headline": [
+          33,
+          33
+        ],
+        "specialist": [
+          5,
+          5
+        ],
+        "outside": [
+          0,
+          10
+        ]
+      }
+    },
+    "unreached": [
+      0,
+      0,
+      0
+    ],
+    "decision": "Refresh evidence counts from reached attempts only",
+    "forecasts": [
+      5.66,
+      5.24,
+      5.24
+    ]
+  },
+  {
+    "day": "2026-12-24",
+    "snapshot": "27dd7067d6f04014c775515e49e0a66724da43858d9b7d104188239d471685b8",
+    "stories": 18,
+    "candidates": 54,
+    "legal": 114,
+    "board": "1ec7d5ccf359dbddfe49359bccaaf14c278f703a245d9d3beee6ebcaa42e01a1",
+    "changed": true,
+    "scores": [
+      6,
+      6,
+      6
+    ],
+    "baseline": [
+      7,
+      8,
+      7
+    ],
+    "research": {
+      "lead": [
+        5,
+        5,
+        6
+      ],
+      "skim": [
+        5,
+        6,
+        6
+      ],
+      "no_letters": [
+        6,
+        6,
+        6
+      ]
+    },
+    "headlines": 5,
+    "before": {
+      "rule": "minimax",
+      "observed": {
+        "headline": [
+          33,
+          33
+        ],
+        "specialist": [
+          5,
+          5
+        ],
+        "outside": [
+          0,
+          10
+        ]
+      }
+    },
+    "after": {
+      "rule": "minimax",
+      "observed": {
+        "headline": [
+          48,
+          48
+        ],
+        "specialist": [
+          8,
+          8
+        ],
+        "outside": [
+          0,
+          16
+        ]
+      }
+    },
+    "unreached": [
+      0,
+      0,
+      0
+    ],
+    "decision": "Refresh evidence counts from reached attempts only",
+    "forecasts": [
+      5.88,
+      5.88,
+      5.88
+    ]
+  },
+  {
+    "day": "2026-12-27",
+    "snapshot": "3f5f519830c4ec39965e4a6c9808e93a4bccaf9fd86b0db1640661355ac334e3",
+    "stories": 18,
+    "candidates": 57,
+    "legal": 16,
+    "board": "ff0046fc8a104a6105d8583b66d78b38ba2c5787a369157479b0905ca2742362",
+    "changed": true,
+    "scores": [
+      6,
+      6,
+      6
+    ],
+    "baseline": [
+      6,
+      5,
+      5
+    ],
+    "research": {
+      "lead": [
+        5,
+        6,
+        5
+      ],
+      "skim": [
+        5,
+        6,
+        6
+      ],
+      "no_letters": [
+        6,
+        6,
+        6
+      ]
+    },
+    "headlines": 5,
+    "before": {
+      "rule": "minimax",
+      "observed": {
+        "headline": [
+          48,
+          48
+        ],
+        "specialist": [
+          8,
+          8
+        ],
+        "outside": [
+          0,
+          16
+        ]
+      }
+    },
+    "after": {
+      "rule": "minimax",
+      "observed": {
+        "headline": [
+          63,
+          63
+        ],
+        "specialist": [
+          11,
+          11
+        ],
+        "outside": [
+          0,
+          22
+        ]
+      }
+    },
+    "unreached": [
+      0,
+      0,
+      0
+    ],
+    "decision": "Refresh evidence counts from reached attempts only",
+    "forecasts": [
+      5.91,
+      5.91,
+      5.91
+    ]
+  },
+  {
+    "day": "2026-12-28",
+    "snapshot": "2eb6e1ee0fb4bd98a9cafe1936422f3cdf98e2969efa4096d3f521616adcd720",
+    "stories": 18,
+    "candidates": 55,
+    "legal": 53,
+    "board": "e84467223294a99198528b6f8015a3807c1f95e93dd3f9e005134c023ad68713",
+    "changed": true,
+    "scores": [
+      6,
+      6,
+      6
+    ],
+    "baseline": [
+      8,
+      8,
+      8
+    ],
+    "research": {
+      "lead": [
+        5,
+        5,
+        6
+      ],
+      "skim": [
+        5,
+        5,
+        6
+      ],
+      "no_letters": [
+        6,
+        6,
+        6
+      ]
+    },
+    "headlines": 5,
+    "before": {
+      "rule": "minimax",
+      "observed": {
+        "headline": [
+          63,
+          63
+        ],
+        "specialist": [
+          11,
+          11
+        ],
+        "outside": [
+          0,
+          22
+        ]
+      }
+    },
+    "after": {
+      "rule": "minimax",
+      "observed": {
+        "headline": [
+          78,
+          78
+        ],
+        "specialist": [
+          14,
+          14
+        ],
+        "outside": [
+          0,
+          28
+        ]
+      }
+    },
+    "unreached": [
+      0,
+      0,
+      0
+    ],
+    "decision": "Refresh evidence counts from reached attempts only",
+    "forecasts": [
+      5.93,
+      5.93,
+      5.93
+    ]
+  }
+]
