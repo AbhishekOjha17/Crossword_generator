@@ -2,6 +2,14 @@
 
 **Run the five learning dates** with the [assignment instructions](#run-the-assignment). For a quick demo, open [the offline replay](results/opening-replay.html) from your clone. It works without a model or news download.
 
+## Did five rounds of learning help?
+
+The original creator hit the target on 1/5 development days. The adaptive creator reached 4/5, tying a version frozen after the first update. A fixed rule that counts access to the source text reached 5/5. Later updates improved prediction accuracy but won no additional days. These results describe simulated play.
+
+[Read the comparison](CREATOR.md) · [Inspect all strategies](results/creator-controls.csv) · [Check the final evaluation plan](results/holdout-plan.json)
+
+Run **python -B -m daily.ablation** to reconstruct the results from 375 candidate records without downloading articles or model weights.
+
 ## Can changing the first clue unlock two more answers?
 
 With the same sports reader and eight rewritten clues, one route scored 4/8 and another scored 6/8. In the second route DUNNE supplied the U in SOUTH, which supplied the S in INGLIS. Hiding crossings gave 4/8 on both routes. This is a selected development example. The adaptive opening rule tied printed order overall for the full-context reader.
@@ -26,7 +34,7 @@ From this folder install the dependencies with **python -m pip install -r requir
 
 Open **private/december/learn/review.html** in a browser to play or inspect attempts. The review file includes solutions and is intended for local review only. Puzzles, evidence, policy and improvement.jsonl live alongside it. The original checker runs automatically if present. Run **python -B -m unittest** for regression checks.
 
-The separate command **python -m daily.engine final --fetch** uses the last saved policy without updating it on December 29–31. Reserve it until the design is frozen. Do not tune on final data. The brief requires January 1's preceding day. The final output files require editorial inspection before submission.
+The [frozen plan](results/holdout-plan.json) records the five-round creator, three control strategies, scoring rules and selected source fingerprints. Check it with **python -B -m daily.locked** or add **--local** to check the private learning files. Only when ready for the final evaluation, run **python -B -m daily.locked --run --fetch**. This fetches December 29–31 and writes the three assignment puzzles, reviewer and comparison.json under **private/december/final**. Inspect the final files for editorial quality before submission.
 
 ---
 

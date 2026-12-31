@@ -1,0 +1,74 @@
+{
+  "learning_dates": [
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-27",
+    "2026-12-28"
+  ],
+  "final_dates": [
+    "2026-12-29",
+    "2026-12-30",
+    "2026-12-31"
+  ],
+  "submission": "2027-01-01",
+  "primary": "adaptive",
+  "controls": [
+    "editorial",
+    "visibility",
+    "first_update"
+  ],
+  "metric": "Number of dates with 5 or 6 solves for every persona on the same board",
+  "tie_policy": "Report all results. Never select a replacement based on holdout scores.",
+  "limits": {
+    "sports_fan": 3,
+    "entertainment_fan": 4,
+    "current_affairs_fan": 6
+  },
+  "policy": {
+    "rule": "minimax",
+    "observed": {
+      "headline": [
+        78,
+        78
+      ],
+      "specialist": [
+        14,
+        14
+      ],
+      "outside": [
+        0,
+        28
+      ]
+    }
+  },
+  "first_update": {
+    "rule": "minimax",
+    "observed": {
+      "headline": [
+        21,
+        21
+      ],
+      "specialist": [
+        1,
+        1
+      ],
+      "outside": [
+        0,
+        2
+      ]
+    }
+  },
+  "learning_digest": "4f9997a92b68c7796c43cd84ae3a3d83d0bcddc92779f071fc111824824c1f5a",
+  "code": {
+    "__init__": "b66b9d231dd881ce81d95879ac3fb1af97ba2b7b594fe29cd6e811ab3adccd24",
+    "engine": "73fa2fcc0062f99600b1921f0c1ab4dc99d7d7d9ba51e51beb74eab8aad36745",
+    "grid": "10e933ce8ae52012b1e1358b50d63f148bbb61b9ace57a0948e3fc53ecc6e53c",
+    "news": "56e2d5029681874e14a0af29008cb93bc69901cde5befb2f17b0246d27090cb4",
+    "player": "20fa356bb4a3ccba62da97fd73203bd2cdd19f839d09b9662654dafa92f581b6",
+    "recent": "a84044acc8140be9b64794c253afe26d2d03d3e7ad6b46580d99bab54b3de152",
+    "ablation": "e2c6bba70cec3092c90d7faac66ebc578808b32f90b14e97937fb378a4c816a6",
+    "locked": "a22518d1df0a03f445b69eef90e5fa3b05f99cc065719363e87c55eee9afeafb",
+    "review": "01a4084501ce5fb1d3111dc15872574d6ee79ffce9d9f4ed623c48c9da064174"
+  }
+}

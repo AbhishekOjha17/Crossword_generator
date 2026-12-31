@@ -1,0 +1,17 @@
+view,arm,days,persona_sessions,distance,days_after_first,distance_after_first
+original,editorial,1,4,16,1,12
+original,visibility,5,15,0,4,0
+original,first_update,4,12,4,4,0
+original,adaptive,4,12,4,4,0
+lead,editorial,1,5,14,1,11
+lead,visibility,3,13,2,3,1
+lead,first_update,2,9,6,2,3
+lead,adaptive,3,11,4,3,1
+skim,editorial,1,5,14,1,11
+skim,visibility,2,12,3,2,2
+skim,first_update,2,9,9,2,6
+skim,adaptive,2,10,5,2,2
+context,editorial,1,4,16,1,12
+context,visibility,3,12,4,3,2
+context,first_update,4,12,4,4,0
+context,adaptive,3,11,6,3,2
