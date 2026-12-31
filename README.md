@@ -1,6 +1,38 @@
 # Daily news crossword engine
 
-**Run the five learning dates** with the [assignment instructions](#run-the-assignment). For a quick demo, open [the offline replay](results/opening-replay.html) from your clone. It works without a model or news download.
+The creator builds a 9×9 crossword from one day’s news. It learns from the attempts of three fixed readers. The goal is five or six correct answers out of eight for **every** reader on the same board.
+
+## Final submission
+
+[One-page write-up](submission/writeup.md) · [Word version](submission/writeup.docx) · [Five-round improvement log](submission/improvement.jsonl) · [Frozen comparison](results/final-comparison.json)
+
+| Puzzle | News date | Sports | Entertainment | Current affairs | All three in range |
+|---|---|---:|---:|---:|---|
+| [Final 1](submission/final-1.json) | Dec 29, 2026 | 6 | 7 | 6 | No |
+| [Final 2](submission/final-2.json) | Dec 30, 2026 | 6 | 6 | 6 | Yes |
+| [Final 3](submission/final-3.json) | Dec 31, 2026 | 6 | 6 | 6 | Yes |
+
+The five-round creator won **2/3 unseen dates**. The original editorial ranking won 1/3. Freezing after one update and the fixed visibility rule each won 3/3. The files above are the unedited outputs from the adaptive creator chosen in advance at commit b53b1ad. The comparison used the same daily candidates and fixed reader throughout.
+
+### Verify from a fresh clone
+
+Use Python 3.13 from the repository root. The first two commands require only Python’s standard library. The third is optional if you have the assignment checker.
+
+~~~powershell
+python -B -m daily.delivery
+python -B -m daily.ablation
+python -B check_puzzle.py submission/final-1.json submission/final-2.json submission/final-3.json
+~~~
+
+The first command checks grid reconstruction, connected entries, play order, known letters, stopping rules, score totals and agreement with the logs. The second reconstructs the practice comparisons. Neither fetches articles. To run the creator see [Run the assignment](#run-the-assignment). To inspect a game interactively, open the [development replay](results/opening-replay.html) in a browser from your clone.
+
+### What the checks found
+
+All three files passed the supplied checker. The private replay also checked the publication timestamps, matched all 24 filled clues to exact source passages, replayed all 72 attempts and verified that the training and final article sets were disjoint. These checks establish traceability. They cannot measure enjoyment.
+
+On December 29 the entertainment reader solved 2D, a football clue, using YORK from unrelated coverage. Removing YORK from entertainment article bodies in a diagnostic copy changed the guess to YEOH. Removing only the crossing letter left the guess unchanged. Across the three boards, hiding letters did not change the original reader’s solve totals. The [run summary](results/final-summary.json) includes the shorter reading strategies.
+
+The eight answers in each file are distinct. Rob CROSS appears on December 29 and 31 in different articles. Some body excerpts, particularly December 31’s 6D, lack context outside their articles. I preserved the tested clues. A future editorial pass should check for repeats across days, pronouns without context and stray spaces around punctuation before freezing the next version.
 
 ## Did five rounds of learning help?
 
@@ -34,7 +66,10 @@ From this folder install the dependencies with **python -m pip install -r requir
 
 Open **private/december/learn/review.html** in a browser to play or inspect attempts. The review file includes solutions and is intended for local review only. Puzzles, evidence, policy and improvement.jsonl live alongside it. The original checker runs automatically if present. Run **python -B -m unittest** for regression checks.
 
-The [frozen plan](results/holdout-plan.json) records the five-round creator, three control strategies, scoring rules and selected source fingerprints. Check it with **python -B -m daily.locked** or add **--local** to check the private learning files. Only when ready for the final evaluation, run **python -B -m daily.locked --run --fetch**. This fetches December 29–31 and writes the three assignment puzzles, reviewer and comparison.json under **private/december/final**. Inspect the final files for editorial quality before submission.
+The [frozen plan](results/holdout-plan.json) records the policy, three control strategies and code fingerprints. **python -B -m daily.locked** verifies the public plan. Add **--local** to verify the original practice snapshots and play logs. The completed evaluation used **python -B -m daily.locked --run --fetch** once with those matching inputs. It writes to **private/december/final** and refuses to overwrite completed results. The public submission can be checked without rerunning the final evaluation.
+
+If the original private snapshots and exports are available, **python -B -m daily.delivery --local** verifies the evidence against the local articles, reproduces play and runs the isolated YORK diagnostic. No API credentials are needed for the assignment. The experiments below are optional.
+
 
 ---
 

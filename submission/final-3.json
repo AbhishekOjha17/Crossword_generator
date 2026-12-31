@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-3",
+  "news_date": "2026-12-31",
+  "grid": [
+    "###I#####",
+    "#LONG####",
+    "###D#####",
+    "###I##Y##",
+    "##JACKET#",
+    "####R#A#R",
+    "####O#R#I",
+    "GLASS###C",
+    "####SOUTH"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "row": 1,
+      "col": 4,
+      "direction": "down",
+      "answer": "INDIA",
+      "clue": "Nathan Lyon ‘in the plans’ to tour ___ as Australia coach pleads for Smith to play on",
+      "topic": "sports",
+      "source": {
+        "title": "Nathan Lyon ‘in the plans’ to tour India as Australia coach pleads for Smith to play on",
+        "url": "https://www.theguardian.com/sport/2026/dec/31/australia-test-squad-india-tour-nathan-lyon-smith-mcdonald",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "2A",
+      "row": 2,
+      "col": 2,
+      "direction": "across",
+      "answer": "LONG",
+      "clue": "“The United States is in a housing recession,” said Heather ___, chief economist at the Navy Federal Credit Union.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "US housing market is in a slump – and next year might not be much better",
+        "url": "https://www.theguardian.com/business/2026/dec/31/us-housing-market-slump",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "3D",
+      "row": 4,
+      "col": 7,
+      "direction": "down",
+      "answer": "YEAR",
+      "clue": "New ___’s Eve TV: which party will you bring in 2027 with?",
+      "topic": "entertainment",
+      "source": {
+        "title": "New Year’s Eve TV: which party will you bring in 2027 with?",
+        "url": "https://www.theguardian.com/tv-and-radio/2026/dec/31/new-years-eve-tv-which-party-will-you-bring-in-2027-with",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "4A",
+      "row": 5,
+      "col": 3,
+      "direction": "across",
+      "answer": "JACKET",
+      "clue": "Letters reveal feud between Stanley Kubrick and Full Metal ___ writer",
+      "topic": "entertainment",
+      "source": {
+        "title": "Letters reveal feud between Stanley Kubrick and Full Metal Jacket writer",
+        "url": "https://www.theguardian.com/film/2026/dec/31/stanley-kubrick-feud-full-metal-jacket-writer-gustav-hasford-letters",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "5D",
+      "row": 5,
+      "col": 5,
+      "direction": "down",
+      "answer": "CROSS",
+      "clue": "Greaves was disappointed when she lost to the former world champion Rob ___ in the last 16.",
+      "topic": "sports",
+      "source": {
+        "title": "‘I don’t feel any different’: Beau Greaves on becoming a female darts trailblazer",
+        "url": "https://www.theguardian.com/sport/2026/dec/31/beau-greaves-on-becoming-female-darts-trailblazer",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "6D",
+      "row": 6,
+      "col": 9,
+      "direction": "down",
+      "answer": "RICH",
+      "clue": "Terrified, ___ decided to warn the world about the mortal peril into which it’s now pitched.",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Our deep soul need for intimacy gets buried by AI rubble’: Andrew Garfield on cults, daddies and doomsday",
+        "url": "https://www.theguardian.com/film/2026/dec/31/andrew-garfield-simon-rich-artificial-interview-ai-sam-altman",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "7A",
+      "row": 8,
+      "col": 1,
+      "direction": "across",
+      "answer": "GLASS",
+      "clue": "‘I’ve spent a good portion of my life seeking out the particular ecstasy of Philip ___’s music’",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘I’ve spent a good portion of my life seeking out the particular ecstasy of Philip Glass’s music’",
+        "url": "https://www.theguardian.com/music/2026/dec/31/ive-spent-a-good-portion-of-my-life-seeking-out-the-particular-ecstasy-of-philip-glasss-music",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "8A",
+      "row": 9,
+      "col": 5,
+      "direction": "across",
+      "answer": "SOUTH",
+      "clue": "___ Africa learn lessons and leave England looking for answers before decider",
+      "topic": "sports",
+      "source": {
+        "title": "South Africa learn lessons and leave England looking for answers before decider",
+        "url": "https://www.theguardian.com/sport/2026/dec/31/south-africa-learn-lessons-and-leave-england-looking-for-answers-before-decider",
+        "published_date": "2026-12-31"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "INDIA"
+        },
+        {
+          "word": "2A",
+          "guess": ""
+        },
+        {
+          "word": "4A",
+          "guess": "JACKET"
+        },
+        {
+          "word": "3D",
+          "guess": "YEAR"
+        },
+        {
+          "word": "5D",
+          "guess": "CROSS"
+        },
+        {
+          "word": "7A",
+          "guess": "GLASS"
+        },
+        {
+          "word": "8A",
+          "guess": "SOUTH"
+        },
+        {
+          "word": "6D",
+          "guess": "MUCH"
+        }
+      ],
+      "words_solved": 6,
+      "gave_up": false
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "INDIA"
+        },
+        {
+          "word": "2A",
+          "guess": ""
+        },
+        {
+          "word": "4A",
+          "guess": "JACKET"
+        },
+        {
+          "word": "3D",
+          "guess": "YEAR"
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": "RICH"
+        },
+        {
+          "word": "8A",
+          "guess": "SOUTH"
+        },
+        {
+          "word": "7A",
+          "guess": "GLASS"
+        }
+      ],
+      "words_solved": 6,
+      "gave_up": false
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "INDIA"
+        },
+        {
+          "word": "2A",
+          "guess": "LONG"
+        },
+        {
+          "word": "4A",
+          "guess": "JACKET"
+        },
+        {
+          "word": "3D",
+          "guess": "YEAR"
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": "YEAR"
+        },
+        {
+          "word": "7A",
+          "guess": "GLASS"
+        },
+        {
+          "word": "8A",
+          "guess": "SOUTH"
+        }
+      ],
+      "words_solved": 6,
+      "gave_up": false
+    }
+  ]
+}

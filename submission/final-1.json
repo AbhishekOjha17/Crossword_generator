@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-1",
+  "news_date": "2026-12-29",
+  "grid": [
+    "####CURRY",
+    "####H###O",
+    "##PRICE#R",
+    "####N###K",
+    "JARMAN###",
+    "O####E###",
+    "O#CROSS##",
+    "L####O###",
+    "S########"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "row": 1,
+      "col": 5,
+      "direction": "across",
+      "answer": "CURRY",
+      "clue": "Can Anthony Davis give Steph ___ and the Warriors one last shot at an NBA title?",
+      "topic": "sports",
+      "source": {
+        "title": "Can Anthony Davis give Steph Curry and the Warriors one last shot at an NBA title?",
+        "url": "https://www.theguardian.com/sport/2026/dec/29/anthony-davis-trade-golden-state-warriors-steph-curry-draymond-green-nba-analysis",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "1D",
+      "row": 1,
+      "col": 5,
+      "direction": "down",
+      "answer": "CHINA",
+      "clue": "Europe needs cohesion and courage to tackle ___’s economic threat and avoid further tilt to right",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Europe needs cohesion and courage to tackle China’s economic threat and avoid further tilt to right",
+        "url": "https://www.theguardian.com/business/2026/dec/29/europe-needs-cohesion-and-courage-to-tackle-chinas-economic-threat-and-avoid-further-tilt-to-right",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "2D",
+      "row": 1,
+      "col": 9,
+      "direction": "down",
+      "answer": "YORK",
+      "clue": "New ___ are 5-4 with McCarthy as their starter.",
+      "topic": "sports",
+      "source": {
+        "title": "JJ McCarthy to miss time for broken thumb with Giants locked in tight playoff race",
+        "url": "https://www.theguardian.com/sport/2026/dec/29/jj-mccarthy-thumb-injury-status-new-york-giants",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "3A",
+      "row": 3,
+      "col": 3,
+      "direction": "across",
+      "answer": "PRICE",
+      "clue": "The spellbinding soprano who changed the world: Leontyne ___ at 100",
+      "topic": "entertainment",
+      "source": {
+        "title": "The spellbinding soprano who changed the world: Leontyne Price at 100",
+        "url": "https://www.theguardian.com/music/2026/dec/29/leontyne-price-at-100-the-spellbinding-soprano-who-changed-the-world",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "4A",
+      "row": 5,
+      "col": 1,
+      "direction": "across",
+      "answer": "JARMAN",
+      "clue": "Elsinore’s invented reconciliation between Ian Charleson and Derek ___ is an abuse of artistic licence",
+      "topic": "entertainment",
+      "source": {
+        "title": "Elsinore’s invented reconciliation between Ian Charleson and Derek Jarman is an abuse of artistic licence",
+        "url": "https://www.theguardian.com/film/2026/dec/29/elsinore-biopics-derek-jarman-hiv",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "4D",
+      "row": 5,
+      "col": 1,
+      "direction": "down",
+      "answer": "JOOLS",
+      "clue": "If you want to know what kind of ride you’re in for, watch them perform the Radiator on ___ Holland .",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Hasn’t been off my turntable’: readers’ best albums of the year",
+        "url": "https://www.theguardian.com/music/2026/dec/29/readers-best-albums-of-the-year-music-2026",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "5D",
+      "row": 5,
+      "col": 6,
+      "direction": "down",
+      "answer": "NESO",
+      "clue": "___ forecasts suggest it may spend more than £500m in December.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Great Britain’s grid operator to spend almost £5bn to keep lights on in 2026",
+        "url": "https://www.theguardian.com/business/2026/dec/29/great-britain-energy-operator-neso-spend-5bn-rebalance-grid",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "6A",
+      "row": 7,
+      "col": 3,
+      "direction": "across",
+      "answer": "CROSS",
+      "clue": "Beau Greaves unable to conjure another world darts miracle in defeat by Rob ___",
+      "topic": "sports",
+      "source": {
+        "title": "Beau Greaves unable to conjure another world darts miracle in defeat by Rob Cross",
+        "url": "https://www.theguardian.com/sport/2026/dec/29/beau-greaves-rob-cross-luke-littler-cor-dekker-world-darts-championship",
+        "published_date": "2026-12-29"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "CURRY"
+        },
+        {
+          "word": "1D",
+          "guess": "CHINA"
+        },
+        {
+          "word": "2D",
+          "guess": "YORK"
+        },
+        {
+          "word": "3A",
+          "guess": "PRICE"
+        },
+        {
+          "word": "4A",
+          "guess": "JARMAN"
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": "NEXT"
+        },
+        {
+          "word": "6A",
+          "guess": "CROSS"
+        }
+      ],
+      "words_solved": 6,
+      "gave_up": false
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "CURRY"
+        },
+        {
+          "word": "1D",
+          "guess": "CHINA"
+        },
+        {
+          "word": "2D",
+          "guess": "YORK"
+        },
+        {
+          "word": "3A",
+          "guess": "PRICE"
+        },
+        {
+          "word": "4A",
+          "guess": "JARMAN"
+        },
+        {
+          "word": "4D",
+          "guess": "JOOLS"
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": "CROSS"
+        }
+      ],
+      "words_solved": 7,
+      "gave_up": false
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "CURRY"
+        },
+        {
+          "word": "1D",
+          "guess": "CHINA"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3A",
+          "guess": "PRICE"
+        },
+        {
+          "word": "4A",
+          "guess": "JARMAN"
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": "NESO"
+        },
+        {
+          "word": "6A",
+          "guess": "CROSS"
+        }
+      ],
+      "words_solved": 6,
+      "gave_up": false
+    }
+  ]
+}

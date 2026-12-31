@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-2",
+  "news_date": "2026-12-30",
+  "grid": [
+    "###FRENCH",
+    "###E###H#",
+    "###D#O#R#",
+    "#####A#I#",
+    "###Z#TEST",
+    "###H#E#T#",
+    "##RUSS#M#",
+    "#######A#",
+    "##COATES#"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "row": 1,
+      "col": 4,
+      "direction": "across",
+      "answer": "FRENCH",
+      "clue": "Later she moved to Paris, eventually hosting the ___ version of Pop Idol.",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘I like taking risks. I’m not scared at all’: Virginie Efira on sex scenes, insecurity and learning Japanese",
+        "url": "https://www.theguardian.com/film/2026/dec/30/i-like-taking-risks-im-not-scared-at-all-virginie-efira-on-sex-scenes-insecurity-and-learning-japanese",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "1D",
+      "row": 1,
+      "col": 4,
+      "direction": "down",
+      "answer": "FED",
+      "clue": "___ officials see further rate hikes amid US inflation concern, minutes show",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Fed officials see further rate hikes amid US inflation concern, minutes show",
+        "url": "https://www.theguardian.com/business/2026/dec/30/federal-reserve-us-interest-rates-inflation",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "2D",
+      "row": 1,
+      "col": 8,
+      "direction": "down",
+      "answer": "CHRISTMAS",
+      "clue": "Aldi’s takings in run-up to ___ flatline despite record 65m transactions",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Aldi’s takings in run-up to Christmas flatline despite record 65m transactions",
+        "url": "https://www.theguardian.com/business/2026/dec/30/aldi-christmas-earnings-flatline-record-transactions",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "3D",
+      "row": 3,
+      "col": 6,
+      "direction": "down",
+      "answer": "OATES",
+      "clue": "Joyce Carol ___ apologises to Seth Rogen’s mother after calling actor ‘thoroughly unattractive’",
+      "topic": "entertainment",
+      "source": {
+        "title": "Joyce Carol Oates apologises to Seth Rogen’s mother after calling actor ‘thoroughly unattractive’",
+        "url": "https://www.theguardian.com/film/2026/dec/30/joyce-carol-oates-apology-seth-rogen-mother-the-invite",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "4D",
+      "row": 5,
+      "col": 4,
+      "direction": "down",
+      "answer": "ZHU",
+      "clue": "However, the experienced grandmaster ___ Jiner from China defeated her 3-1 in a tense final.",
+      "topic": "sports",
+      "source": {
+        "title": "British chess prodigy Bodhana Sivanandan, 11, breaks new ground at world final",
+        "url": "https://www.theguardian.com/sport/2026/dec/30/bodhana-sivanandan-british-chess-prodigy-world-blitz-final",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "5A",
+      "row": 5,
+      "col": 6,
+      "direction": "across",
+      "answer": "TEST",
+      "clue": "Cox-Smith job swap went wrong and Bedingham seized his chance: ___ match takeaways",
+      "topic": "sports",
+      "source": {
+        "title": "Cox-Smith job swap went wrong and Bedingham seized his chance: Test match takeaways",
+        "url": "https://www.theguardian.com/sport/2026/dec/30/cox-smith-bedingham-test-match-takeaways-south-africa-england-cricket",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "6A",
+      "row": 7,
+      "col": 3,
+      "direction": "across",
+      "answer": "RUSS",
+      "clue": "‘It’s a way of life’: after the death of DJ ___ Winstanley, readers remember the northern soul scene",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘It’s a way of life’: after the death of DJ Russ Winstanley, readers remember the northern soul scene",
+        "url": "https://www.theguardian.com/music/2026/dec/30/readers-wigan-northern-soul-scene",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "7A",
+      "row": 9,
+      "col": 3,
+      "direction": "across",
+      "answer": "COATES",
+      "clue": "Despite the slump in profit, the company’s highest-paid director, understood to be ___, earned £106m.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Bet365 boss receives £276m in pay and dividends, taking lifetime earnings past £3bn",
+        "url": "https://www.theguardian.com/business/2026/dec/30/bet365-boss-pay-dividends-earnings-denise-coates-gambling",
+        "published_date": "2026-12-30"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "1D",
+          "guess": "FED"
+        },
+        {
+          "word": "2D",
+          "guess": "CHRISTMAS"
+        },
+        {
+          "word": "5A",
+          "guess": "TEST"
+        },
+        {
+          "word": "3D",
+          "guess": "OATES"
+        },
+        {
+          "word": "6A",
+          "guess": "RUSS"
+        },
+        {
+          "word": "4D",
+          "guess": "ZHU"
+        },
+        {
+          "word": "7A",
+          "guess": "SPORTS"
+        }
+      ],
+      "words_solved": 6,
+      "gave_up": false
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "FRENCH"
+        },
+        {
+          "word": "1D",
+          "guess": "FED"
+        },
+        {
+          "word": "2D",
+          "guess": "CHRISTMAS"
+        },
+        {
+          "word": "5A",
+          "guess": "TEST"
+        },
+        {
+          "word": "3D",
+          "guess": "OATES"
+        },
+        {
+          "word": "6A",
+          "guess": "RUSS"
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        }
+      ],
+      "words_solved": 6,
+      "gave_up": false
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "1D",
+          "guess": "FED"
+        },
+        {
+          "word": "2D",
+          "guess": "CHRISTMAS"
+        },
+        {
+          "word": "5A",
+          "guess": "TEST"
+        },
+        {
+          "word": "3D",
+          "guess": "OATES"
+        },
+        {
+          "word": "6A",
+          "guess": "RUSS"
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": "COATES"
+        }
+      ],
+      "words_solved": 6,
+      "gave_up": false
+    }
+  ]
+}

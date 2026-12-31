@@ -1,0 +1,248 @@
+[
+  {
+    "day": "2026-12-29",
+    "snapshot": "dda430b9c82bd36d087f8b67d6b3838ce63d5eabf074aafcfad0a69203f9d41f",
+    "stories": 18,
+    "candidates": 68,
+    "legal": 79,
+    "board": "5eff529ab7aae1aac512e06e19dbc971383c3092d1bfdd3fe5174d06c6eaf715",
+    "changed": true,
+    "scores": [
+      6,
+      7,
+      6
+    ],
+    "baseline": [
+      5,
+      5,
+      6
+    ],
+    "research": {
+      "lead": [
+        6,
+        5,
+        5
+      ],
+      "skim": [
+        6,
+        6,
+        5
+      ],
+      "no_letters": [
+        6,
+        7,
+        6
+      ]
+    },
+    "headlines": 5,
+    "before": {
+      "rule": "minimax",
+      "observed": {
+        "headline": [
+          78,
+          78
+        ],
+        "specialist": [
+          14,
+          14
+        ],
+        "outside": [
+          0,
+          28
+        ]
+      }
+    },
+    "after": {
+      "rule": "minimax",
+      "observed": {
+        "headline": [
+          78,
+          78
+        ],
+        "specialist": [
+          14,
+          14
+        ],
+        "outside": [
+          0,
+          28
+        ]
+      }
+    },
+    "unreached": [
+      0,
+      0,
+      0
+    ],
+    "decision": "Freeze",
+    "forecasts": [
+      5.94,
+      5.94,
+      5.94
+    ]
+  },
+  {
+    "day": "2026-12-30",
+    "snapshot": "bd684d2543fcbff2dc373a1c6cebb67bc67db9b15aea1c1c21261c91d49a530f",
+    "stories": 18,
+    "candidates": 69,
+    "legal": 166,
+    "board": "f756db336803bb3013851d03cfb274799112c7ae2340d30756a3530e0a9adcb5",
+    "changed": true,
+    "scores": [
+      6,
+      6,
+      6
+    ],
+    "baseline": [
+      7,
+      8,
+      7
+    ],
+    "research": {
+      "lead": [
+        5,
+        6,
+        5
+      ],
+      "skim": [
+        5,
+        5,
+        5
+      ],
+      "no_letters": [
+        6,
+        6,
+        6
+      ]
+    },
+    "headlines": 5,
+    "before": {
+      "rule": "minimax",
+      "observed": {
+        "headline": [
+          78,
+          78
+        ],
+        "specialist": [
+          14,
+          14
+        ],
+        "outside": [
+          0,
+          28
+        ]
+      }
+    },
+    "after": {
+      "rule": "minimax",
+      "observed": {
+        "headline": [
+          78,
+          78
+        ],
+        "specialist": [
+          14,
+          14
+        ],
+        "outside": [
+          0,
+          28
+        ]
+      }
+    },
+    "unreached": [
+      0,
+      0,
+      0
+    ],
+    "decision": "Freeze",
+    "forecasts": [
+      5.94,
+      5.94,
+      5.94
+    ]
+  },
+  {
+    "day": "2026-12-31",
+    "snapshot": "0ce7b7822afa97944e4e74a0ded8d3cb336efaf92ee1205b780e603a98afbebb",
+    "stories": 18,
+    "candidates": 65,
+    "legal": 142,
+    "board": "c6966bc27696afafcd9cef245f8a0358967c0bdac98066e77c09df6d0f3f3a0e",
+    "changed": true,
+    "scores": [
+      6,
+      6,
+      6
+    ],
+    "baseline": [
+      8,
+      8,
+      8
+    ],
+    "research": {
+      "lead": [
+        5,
+        6,
+        5
+      ],
+      "skim": [
+        5,
+        5,
+        6
+      ],
+      "no_letters": [
+        6,
+        6,
+        6
+      ]
+    },
+    "headlines": 5,
+    "before": {
+      "rule": "minimax",
+      "observed": {
+        "headline": [
+          78,
+          78
+        ],
+        "specialist": [
+          14,
+          14
+        ],
+        "outside": [
+          0,
+          28
+        ]
+      }
+    },
+    "after": {
+      "rule": "minimax",
+      "observed": {
+        "headline": [
+          78,
+          78
+        ],
+        "specialist": [
+          14,
+          14
+        ],
+        "outside": [
+          0,
+          28
+        ]
+      }
+    },
+    "unreached": [
+      0,
+      0,
+      0
+    ],
+    "decision": "Freeze",
+    "forecasts": [
+      5.94,
+      5.94,
+      5.94
+    ]
+  }
+]
