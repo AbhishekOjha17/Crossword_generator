@@ -162,6 +162,12 @@ def grounding(clues, entries):
         if nums(clue) - nums(span):
             errors[k] = "Remove unsupported numbers. Use only numbers from the span."
         elif words(clue).difference(words(span)) & {
+            "site",
+            "venue",
+            "headquarters",
+            "birthplace",
+            "hometown",
+            "capital",
             "founder",
             "chief",
             "ceo",
@@ -184,13 +190,30 @@ def grounding(clues, entries):
             "german",
         }:
             errors[k] = (
-                "Remove the unsupported occupation, nationality or title. Stick to the supplied text."
+                "Remove the unsupported place, occupation, nationality or title. Stick to the supplied text."
             )
         elif not words(clue) & words(span):
             errors[k] = (
                 "Include a distinctive word verbatim from this span, excluding the answer."
             )
     return errors
+
+
+def review_rows(entries, clues, rivals):
+    """Resolve spelling and references before sending a semantic review request."""
+    rows = {}
+    for entry in entries:
+        key, span = entry["id"], entry["span"]
+        match = re.search(r"\b" + re.escape(entry["answer"]) + r"\b", span, re.I)
+        if not match:
+            raise ValueError(f"Missing exact source token for {key}")
+        rows[key] = {
+            "clue": clues[key],
+            "answer_in_source": match.group(),
+            "reference": span,
+            "other_guess": rivals[key] or None,
+        }
+    return rows
 
 
 def create(day, stories, controls, ask):
@@ -247,7 +270,11 @@ def create(day, stories, controls, ask):
         ask,
         "writer",
         "The answer is [TARGET] in its own span. Point to it without writing it or the placeholder. "
-        "Example: 'Squad flew to [TARGET] after a derby' becomes 'Squad’s post-derby destination'. "
+        "Write a precise question or definition whose answer is the missing token. "
+        "For 'Robert [TARGET] cast as Bond' ask 'Robert cast as Bond, by surname'. "
+        "For 'KP [TARGET] represents the players' ask 'Second half of the players’ representative KP'. "
+        "For 'Silver [TARGET] Playbook' ask 'Middle word in Silver Playbook title'. "
+        "Preserve the name fragments directly beside the hidden word. Avoid a summary of the story. "
         "Write one short, fun crossword clue per supplied ID. Each clue has 3 to 10 words. "
         "No underscores, no blanks, and NEVER write any of the answers in any clue. "
         "Use the exact same IDs. Copy a distinctive word of 3+ letters from each matching span. "
@@ -295,15 +322,19 @@ def create(day, stories, controls, ask):
         rejected = checked(
             ask,
             "fact",
-            "Verify every clue against its supplied span and intended answer. Reject unsupported facts, "
-            "misleading wording, or equally valid competing answers. A weak blind guess alone is fine. "
+            "Independently assess each crossword clue. answer_in_source is an exact, "
+            "case-preserving match already verified against reference. Check whether "
+            "the clue fairly points to that answer given the reference. Reject unsupported "
+            "claims, misleading wording, and genuinely equally valid alternatives. "
+            "A null other_guess indicates a pass. This alone says nothing about fairness. "
+            "For a rejection cite the specific problem and a useful anchor from that reference. "
             'Return a rejected object mapping entry IDs to reasons. If all pass use {"rejected":{}}.',
-            dict(entries=entries, clues=clues, blind=rivals),
+            dict(items=review_rows(entries, clues, rivals)),
             validate_fact,
         )
         if not ask.simulated:
             rejected.update(grounding(clues, entries))
-        audits.append(dict(blind=rivals, rejected=rejected, clues=clues.copy()))
+        audits.append(dict(blind=rivals, rejected=rejected.copy(), clues=clues.copy()))
         if not rejected:
             break
         if attempt:
@@ -321,10 +352,26 @@ def create(day, stories, controls, ask):
         clues = checked(
             ask,
             "rewrite",
-            "Rewrite just the rejected clues using only the supplied span. Copy a distinctive word "
-            "from each corresponding span. Avoid invented names, roles or dates. "
-            'No answers, 3–10 words each. Reply {"clues":{"bad ID":"new clue"}}.',
-            dict(entries=redacted, clues=clues, rejected=rejected),
+            "Write a direct crossword clue for each missing word. The left and right "
+            "fields contain the text immediately before and after that word. "
+            "Ask for its position in a name or phrase. Example: left 'AB', right "
+            "'represented the club' becomes 'Word after AB in the club representative’s name'. "
+            "For a place name, ask which word precedes or follows a known part. "
+            "Copy a distinctive word from left or right. Use only these facts. "
+            "No answers, blanks, or placeholders. 3–10 words each. "
+            "Return a clues object with exactly the listed IDs.",
+            dict(
+                items={
+                    w["id"]: dict(
+                        left=w["span"].partition("[TARGET]")[0],
+                        right=w["span"].partition("[TARGET]")[2],
+                        length=w["length"],
+                        issue=rejected[w["id"]],
+                    )
+                    for w in redacted
+                    if w["id"] in rejected
+                }
+            ),
             fix,
         )
     for w in puzzle["words"]:
@@ -366,10 +413,10 @@ def predict(entries, controls, crossings, ask):
             if not isinstance(edges, list):
                 raise ValueError("Expected edge list")
             seen = set()
+            feasible, unsupported = [], []
             for a, b in edges:
                 if (
                     ([a, b] not in crossings and [b, a] not in crossings)
-                    or a not in solves
                     or order.index(a) >= order.index(b)
                     or (a, b) in seen
                 ):
@@ -377,7 +424,11 @@ def predict(entries, controls, crossings, ask):
                         f"Invalid edge {a} to {b} for {fan}. Use fewer edges or []"
                     )
                 seen.add((a, b))
-            result[fan] = dict(order=order, solves=solves, edges=edges)
+                # A geometric crossing only exposes a letter if its donor is solved.
+                (feasible if a in solves else unsupported).append([a, b])
+            result[fan] = dict(order=order, solves=solves, edges=feasible)
+            if unsupported:
+                result[fan]["unsolved_donor_edges"] = unsupported
         return result
 
     return checked(

@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import Mock, patch
 
-from .creator import START, check_clues, grounding, predict
+from .creator import START, check_clues, grounding, predict, review_rows
 from .experiment import read, run, summary, validate_split
 from .policy import review
 from .provider import MODEL, Groq, Paused, save
@@ -12,6 +12,21 @@ from .simulator import Simulator
 
 
 class ControlTests(unittest.TestCase):
+    def test_review_pairing_requires_a_whole_source_word(self):
+        data = [
+            dict(id="2A", answer="LAW", span="KP Law represented the players."),
+            dict(id="3D", answer="WALL", span="Debut on Wall Street."),
+        ]
+        clues = {"3D": "Street in the market", "2A": "KP’s second half"}
+        rows = review_rows(data, clues, {"2A": "", "3D": "MAIN"})
+        self.assertEqual(rows["2A"]["answer_in_source"], "Law")
+        self.assertEqual(rows["3D"]["reference"], data[1]["span"])
+        self.assertEqual(rows["3D"]["clue"], clues["3D"])
+        self.assertIsNone(rows["2A"]["other_guess"])
+        data[0]["span"] = "The lawyers represented the players."
+        with self.assertRaises(ValueError):
+            review_rows(data, clues, {"2A": "", "3D": "MAIN"})
+
     def row(self):
         return dict(
             before=START,
@@ -69,6 +84,7 @@ class ControlTests(unittest.TestCase):
             "1A", grounding({"1A": "Baseball commissioner before 1998"}, data)
         )
         self.assertIn("1A", grounding({"1A": "Secret hockey player"}, data))
+        self.assertIn("1A", grounding({"1A": "Baseball launch site"}, data))
         for clue in (
             "This answer is B-U-D",
             "Mail ___ clue",
@@ -95,6 +111,20 @@ class ControlTests(unittest.TestCase):
 
         with self.assertRaises(ValueError):
             predict(entries, START, [["0", "1"]], scripted)
+
+    def test_keep_forecast_and_separate_unearnable_letters(self):
+        entries = [dict(id=str(i)) for i in range(8)]
+        edges = [["0", "1"], ["1", "2"]]
+        plan = dict(order=list("01234567"), solves=["1"], edges=edges)
+        fans = ["sports_fan", "entertainment_fan", "current_affairs_fan"]
+        result = predict(
+            entries, START, edges, lambda *_: dict(plans=dict.fromkeys(fans, plan))
+        )
+        for fan in fans:
+            self.assertEqual(result[fan]["edges"], [["1", "2"]])
+            self.assertEqual(result[fan]["unsolved_donor_edges"], [["0", "1"]])
+            self.assertEqual(result[fan]["order"], plan["order"])
+            self.assertEqual(result[fan]["solves"], plan["solves"])
 
     def test_goal_is_person_level(self):
         self.assertEqual(

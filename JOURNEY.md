@@ -2,7 +2,7 @@
 
 **Video journal 02 · V1 through commit 48a6ba0 · V2 pilot and offline tests**
 
-**Latest update** — Jump to [the first V2 engineering checkpoint](#8--first-v2-engineering-checkpoint). Sections 1–7 preserve the earlier design review and its original predictions.
+**Latest update** — [Hosted day one](v2/live.html) is in progress. See [the issue log](v2/ISSUES.md) and section 9. Sections 1–7 preserve the earlier design review and its original predictions.
 
 **Opening line** — “We hit the target after one update. Then a rule that never learned beat us. That made me question what we were measuring.”
 
@@ -394,4 +394,21 @@ See [the attention report](v2/ATTENTION.md) and [V2 operating instructions](v2/R
 
 **Removed** — answer-visible writing, unlimited reviewer edits and any assumption that the player will solve a word simply because it was present.
 
+## 9 · 1 January 2027 · Hosted learning started
+
+**Status** — [Day one in progress](v2/live.html). We verified commit ffc1c17 on GitHub before starting. All new failures and their resolutions go into [the issue log](v2/ISSUES.md).
+
+We kept the same 33 dates, 12% memory setting and free GPT-OSS 120B model. Three pre-play attempts revealed weaknesses in evidence matching, placeholder handling and predicted crossing dependencies. We retained their private records. No player outcome informed those corrections.
+
+The accepted plan preserves each forecast order and predicted solve set. It separates seven feasible links from fourteen proposed links whose donor was predicted to be unsolved. The writer examples were adapted using first-date material. Treat the first day as development.
+
+**A useful video comparison** — Both Sports and Entertainment saw the same opening L for the LAW clue. Sports guessed LPA. Entertainment solved LAW. Their memories contained the same four board answers but different surrounding text. We have not isolated which difference caused the result.
+
+| Fan | Predicted | Actual | Shared solves |
+|---|---:|---:|---|
+| Sports | 3 | 3 | MANFRED |
+| Entertainment | 2 | 5 | PATTINSON |
+| Current affairs | 3 | Pending | Pending |
+
+We paused at the local free request limit. The cached first four Current affairs actions replayed successfully. The next request is turn five. There is no completed learning day or creator update yet. The hosted five-day versus thirty-day question remains open.
 
