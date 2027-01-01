@@ -84,3 +84,18 @@ Use only one runner. Keep the pinned files unchanged until a new protocol is dec
 
 Append the date, learning day, fan and turn. Record what happened, the effect on the experiment, what changed, how the result was verified and what remains open. Keep credentials, article bodies and provider envelopes outside this file.
 
+### 10 · 1 January 2027 · Day one, Current affairs and review
+
+Groq rejected the JSON on Current affairs turn five. The existing correction path succeeded. Offline replay matched all three completed traces and the sealed forecast. There were 23 valid attempts across the three fans.
+
+The original daily guard stopped progress before a provider rate error. Request 101 returned a reviewer response without the mandatory evidence ID. Its proposed answer leak was never applied. Only the pre-existing validator can approve a change.
+
+The [continuous runner](operations/README.md) records attempts, keeps one key per process and respects provider cooldowns. The per-minute estimate includes the maximum possible output. A short local wait can happen even when Groq still has capacity. Check [current progress](PROGRESS.md) for completed rounds.
+
+
+The corrected review chose **hold**. Its prediction assumed a switch to sports, and it cited Sports turn 1 about PATTINSON while discussing OFGEM. The validator checked that the turn existed but missed both inconsistencies. Treat the prose as unverified. The saved policy stayed unchanged. We kept the original validator for comparability.
+
+
+### Resume worker · 2027-01-01 22:11:45 IST
+
+The validator rejected the model response after one format correction.

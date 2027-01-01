@@ -412,3 +412,18 @@ The accepted plan preserves each forecast order and predicted solve set. It sepa
 
 We paused at the local free request limit. The cached first four Current affairs actions replayed successfully. The next request is turn five. There is no completed learning day or creator update yet. The hosted five-day versus thirty-day question remains open.
 
+## 10 · 1 January 2027 · Resuming the hosted experiment
+
+All three players finished the first board. We replayed their 23 turns with the network disabled and verified the puzzle against its sources. Sports scored 3, Entertainment 5 and Current affairs 5.
+
+The previous command stopped at a local request count. Groq accepted request 101. The first review proposed giving away an answer in a clue and omitted the required evidence field. That suggestion could not edit the board. Only a validated decision can affect a future puzzle.
+
+The [continuous runner](v2/operations/README.md) uses a single configured credential per process. It reuses the locked data, memory, prompts, guesses and scoring rules. The new option follows provider quota responses and paces calls per minute. The local daily guard remains the default.
+
+[Current results](v2/PROGRESS.md) · [Inspect turns](v2/live.html) · [Issues](v2/ISSUES.md)
+
+
+The corrected review chose **hold**. Its prediction assumed a switch to sports, and it cited Sports turn 1 about PATTINSON while discussing OFGEM. The validator checked that the turn existed but missed both inconsistencies. Treat the prose as unverified. The saved policy stayed unchanged. We kept the original validator for comparability.
+
+Three of eight predicted solves matched. The overlaps were MANFRED for Sports, PATTINSON for Entertainment and PALANTIR for Current affairs.
+
