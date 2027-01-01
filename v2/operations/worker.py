@@ -218,6 +218,7 @@ class ResumeGroq(provider.Groq):
         self.secret = provider.key(operation.root)
         self.cooldown = operation.home / "worker-cooldown.json"
         self.size = 0
+        self.extra = 0
 
     def wait_for_quota(self):
         if self.cooldown.exists():
@@ -228,22 +229,54 @@ class ResumeGroq(provider.Groq):
 
     def reserve(self, size):
         self.size = size
+        charged = max(size, min(size + self.extra, MINUTE_TOKENS))
         self.wait_for_quota()
         while True:
             self.operation.guard()
             self.operation.status("running", "The pinned Groq study is running.")
             now = time.time()
             active, wake = budget_slot(
-                ledger_rows(self.ledger), now, size, provider_paced=self.provider_paced,
+                ledger_rows(self.ledger), now, charged, provider_paced=self.provider_paced,
             )
             if wake <= now:
                 self.operation.guard()
-                provider.save(self.ledger, active + [[time.time(), size]])
+                provider.save(self.ledger, active + [[time.time(), charged]])
                 self.calls += 1
                 return
             self.operation.wait(wake, "budget", "Waiting for the local free-plan budget.")
 
     def __call__(self, role, system, payload):
+        result = self._request(role, system, payload)
+        # Only retry a provider-confirmed missing correction, never a legal guess.
+        if role == "player" and "Format correction:" in system and result is None:
+            original = self.scope
+            try:
+                for index, extra in ((1, 0), (2, 0), (3, 700), (4, 2100)):
+                    self.scope = digest([original, "json-transport-retry", index])
+                    self.extra = extra
+                    result = self._request(role, system, payload)
+                    if result is not None:
+                        break
+            finally:
+                self.scope = original
+                self.extra = 0
+        if role == "player" and "Format correction:" in system and isinstance(result, dict):
+            masks = {e["id"]: e["mask"] for e in payload["entries"]}
+            word, guess = result.get("word"), result.get("guess")
+            if (result.get("action") == "guess" and isinstance(word, str) and word in masks
+                    and isinstance(guess, str) and re.fullmatch(r"[A-Za-z]+", guess)
+                    and len(guess) == len(masks[word])
+                    and not re.fullmatch(masks[word], guess.upper())):
+                note = (f"Protocol deviation: {payload['persona']}, turn {len(payload['history']) + 1}, "
+                        f"{word}: guess {guess} broke visible letters twice. Scored as a pass (miss).")
+                log = self.operation.root / "v2" / "ISSUES.md"
+                if note not in log.read_text(encoding="utf8"):
+                    self.operation.issue(note)
+                result = dict(word=word, action="pass", guess="", support="unknown",
+                              citations=[], rival="", confidence="unknown")
+        return result
+
+    def _request(self, role, system, payload):
         self.operation.guard()
         send = requests.post
         success_headers = None
@@ -256,7 +289,14 @@ class ResumeGroq(provider.Groq):
                 if attempt:
                     self.reserve(self.size)
                 try:
-                    response = send(url, **kwargs)
+                    request = kwargs
+                    if self.extra:
+                        cap = kwargs["json"]["max_completion_tokens"] + max(
+                            0, min(self.extra, MINUTE_TOKENS - self.size))
+                        request = {**kwargs, "json": {**kwargs["json"], "max_completion_tokens": cap}}
+                        self.operation.issue(
+                            f"Protocol deviation: retry sent with max_completion_tokens={cap}.")
+                    response = send(url, **request)
                 except (requests.Timeout, requests.ConnectionError):
                     reason = "Groq connection interrupted."
                     wake = time.time() + 15 * (attempt + 1)
@@ -316,6 +356,30 @@ class ResumeGroq(provider.Groq):
             wake = quota_reset(success_headers, time.time())
             if wake is not None:
                 provider.save(self.cooldown, dict(wake=wake))
+        if role == "plan" and "Correct this format" in system and isinstance(action, dict):
+            # Keep the original provider output in cache. Only discard impossible
+            # optional links before the existing strict validator checks the plan.
+            from copy import deepcopy
+            action = deepcopy(action)
+            for fan, plan in (action.get("plans") or {}).items():
+                order = plan.get("order")
+                edges = plan.get("edges")
+                if not isinstance(order, list) or not isinstance(edges, list):
+                    continue
+                kept = []
+                for edge in edges:
+                    if (isinstance(edge, list) and len(edge) == 2
+                            and edge[0] in order and edge[1] in order
+                            and order.index(edge[0]) < order.index(edge[1])
+                            and (edge in payload["crossings"] or edge[::-1] in payload["crossings"])
+                            and edge not in kept):
+                        kept.append(edge)
+                if kept != edges and fan in LIMITS:
+                    note = f"Planner correction for {fan} omitted {len(edges)-len(kept)} impossible or repeated links. Raw response retained. Forecast order and solves unchanged."
+                    log = self.operation.root / "v2" / "ISSUES.md"
+                    if note not in log.read_text(encoding="utf8"):
+                        self.operation.issue(note)
+                plan["edges"] = kept
         return action
 
     @staticmethod
@@ -354,7 +418,7 @@ def resume(operation, *, provider_paced=False):
                 str(error).startswith("Invalid player output after retry:")
                 or " response rejected after correction:" in str(error)
             ):
-                message = "The validator rejected the model response after one format correction."
+                message = f"The validator rejected the model response: {error}"
             else:
                 message = f"The resume worker stopped on {type(error).__name__}."
             try:

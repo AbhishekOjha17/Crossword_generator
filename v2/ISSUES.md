@@ -99,3 +99,111 @@ The corrected review chose **hold**. Its prediction assumed a switch to sports, 
 ### Resume worker · 2027-01-01 22:11:45 IST
 
 The validator rejected the model response after one format correction.
+
+### Resume worker · 2027-01-01 22:19:33 IST
+
+The resume worker stopped on ModuleNotFoundError.
+
+### Resume worker · 2027-01-01 22:45:16 IST
+
+Planner correction for sports_fan omitted 1 impossible or repeated links. Raw response retained. Forecast order and solves unchanged.
+
+### Resume worker · 2027-01-01 22:45:16 IST
+
+Planner correction for entertainment_fan omitted 1 impossible or repeated links. Raw response retained. Forecast order and solves unchanged.
+
+### Resume worker · 2027-01-01 22:45:16 IST
+
+Planner correction for current_affairs_fan omitted 1 impossible or repeated links. Raw response retained. Forecast order and solves unchanged.
+
+### Resume worker · 2027-01-01 22:48:22 IST
+
+Groq rejected generated JSON for entertainment_fan, turn 4. Saved a null action for the existing format validator. The provider error costs no miss.
+
+### Resume worker · 2027-01-01 22:48:22 IST
+
+The validator rejected the model response after one format correction.
+
+### Resume worker · 2027-01-01 22:49:47 IST
+
+The pinned study protocol or code changed.
+
+### Resume worker · 2027-01-01 22:49:57 IST
+
+The pinned study protocol or code changed.
+
+### Resume worker · 2027-01-01 22:52:51 IST
+
+The pinned study protocol or code changed.
+
+### Resume worker · 2027-01-01 22:54:07 IST
+
+Restored the exact pinned player prompt after a typo. Allow up to two identical transport retries when Groq supplies no JSON on a player correction. Separate cache entries preserve failed attempts. No valid action is retried.
+
+### Resume worker · 2027-01-01 22:54:22 IST
+
+Groq rejected generated JSON for entertainment_fan, turn 5. Saved a null action for the existing format validator. The provider error costs no miss.
+
+### Resume worker · 2027-01-01 22:55:23 IST
+
+Groq rejected generated JSON for entertainment_fan, turn 6. Saved a null action for the existing format validator. The provider error costs no miss.
+
+### Resume worker · 2027-01-01 22:55:27 IST
+
+Groq rejected generated JSON for entertainment_fan, turn 6. Saved a null action for the existing format validator. The provider error costs no miss.
+
+### Resume worker · 2027-01-01 22:56:25 IST
+
+Groq rejected generated JSON for entertainment_fan, turn 6. Saved a null action for the existing format validator. The provider error costs no miss.
+
+### Resume worker · 2027-01-01 22:56:28 IST
+
+Groq rejected generated JSON for entertainment_fan, turn 6. Saved a null action for the existing format validator. The provider error costs no miss.
+
+### Resume worker · 2027-01-01 22:56:28 IST
+
+The validator rejected the model response after one format correction.
+
+### Resume worker · 2027-01-01 23:13:24 IST
+
+Protocol deviation: retry sent with max_completion_tokens=1400.
+
+### Resume worker · 2027-01-01 23:13:27 IST
+
+The validator rejected the model response after one format correction.
+
+### Resume worker · 2027-01-01 23:16:24 IST
+
+The resume worker stopped on ModuleNotFoundError.
+
+### Resume worker · 2027-01-01 23:19:45 IST
+
+The validator rejected the model response: Invalid player output after retry: guess must match visible letters
+
+### Resume worker · 2027-01-01 23:24:12 IST
+
+Protocol deviation: entertainment_fan, turn 6, 2D: guess ARMCO broke visible letters twice. Scored as a pass (miss).
+
+### Resume worker · 2027-01-01 23:34:56 IST
+
+The resume worker was interrupted.
+
+### Resume worker · 2027-01-01 23:39:31 IST
+
+Groq connection interrupted. The request was metered locally.
+
+### Resume worker · 2027-01-01 23:43:24 IST
+
+Groq rejected generated JSON for sports_fan, turn 4. Saved a null action for the existing format validator. The provider error costs no miss.
+
+### Resume worker · 2027-01-01 23:44:25 IST
+
+Groq rejected generated JSON for sports_fan, turn 5. Saved a null action for the existing format validator. The provider error costs no miss.
+
+### Resume worker · 2027-01-01 23:47:29 IST
+
+Groq rejected generated JSON for entertainment_fan, turn 4. Saved a null action for the existing format validator. The provider error costs no miss.
+
+### Resume worker · 2027-01-01 23:48:26 IST
+
+The validator rejected the model response: Invalid player output after retry: citations are required with excerpt or mixed support only
