@@ -13,9 +13,44 @@ from .worker import exclusive
 from .batch import play
 
 DATES = ["2026-12-"+str(i) for i in range(25,32)]+["2027-01-01"]
-START = dict(headlines=4,depth=10,direct=2,focus="balanced",links=3,
+# [A5] starting policy: 3 headline slots, the best measured composition (was 4).
+START = dict(headlines=3,depth=10,direct=2,focus="balanced",links=3,
              counts={"headline":[9,10],"specialist":[8,10],"outside":[1,10]})
 OUT = ROOT / "submission-fast"
+BAND = (5, 6)
+# Measured on both recorded runs: 40 of 136 outside-topic clues were solved (0.294).
+# At that rate the expected chance a board passes is 0.30 at 2 headline slots,
+# 0.42 at 3, 0.31 at 4 and 0.12 at 5, so the table moves headlines toward 3 and stops.
+# [A6] headline moves target this count and stop, instead of moving away from the optimum.
+BEST_HEADLINES = 3
+
+# [A1] reviewer prompt: a numbered decision table replaces free choice and the copyable example.
+REVIEW = """Review one day of a three-reader crossword experiment and choose at most one setting change for the next day.
+
+The three readers are sports_fan, entertainment_fan and current_affairs_fan. Each should solve 5 or 6 of the 8 clues. A reader above 6 is over the band, a reader below 5 is under the band, a reader at 5 or 6 is in band.
+
+Apply this decision table. Read the lines in order and stop at the first line that matches the scores you were given.
+
+1. Every reader is in band: choose hold. Do not change a setting when the scores are already right.
+2. Every reader is over the band: move the headline count one step toward 3, the count with the best measured composition. If the board already carries 3 headline slots, choose hold, because more body slots only give each reader more clues it cannot read.
+3. Every reader is under the band: move the headline count one step toward 3. If it already carries 3, choose hold.
+4. At least one reader is over and at least one is under: choose focus, set to the topic of the lowest under reader. If focus is already that topic, choose depth two higher when that reader's empty guesses are at least its wrong guesses, otherwise directness one higher.
+5. Exactly one reader is out of band and that reader is over: if focus is set to that reader's topic, choose focus balanced. Otherwise choose focus set to the topic of the lowest in-band reader, unless focus is already there, in which case choose hold.
+6. Exactly one reader is out of band and that reader is under: if focus is not set to that reader's topic, choose focus set to that reader's topic. Otherwise choose depth two higher when that reader's empty guesses are at least its wrong guesses, otherwise directness one higher.
+7. A setting the table names is unavailable when the menu does not list it. Then choose hold and say in the reason which setting the table asked for.
+
+The table uses headlines, focus, depth and directness. It never uses links. Never raise or lower a setting for every reader when only one reader is out of band, except where line 2 or line 3 applies. One edit only.
+
+The payload holds the three scores, each reader's attempt counts, every attempt with its clue bucket and whether it was correct, the empirical counts after this day, the current settings, and the menu of legal edits. A setting is legal only when the menu lists the value you want for it.
+
+How to read an attempt. An empty guess means the reader found no candidate that fitted the visible letters, so it lacked material or context. A wrong guess means the reader found a candidate and the clue or its excerpt misled it, so it needs a clearer clue or more crossing letters. The attempt counts give, per reader, how many attempts it made, how many it solved, how many were empty guesses and how many were wrong guesses.
+
+Return one JSON object with exactly four fields: control, value, reason, prediction.
+control is hold or one key of the menu.
+value is null for hold, otherwise one exact value from that control's menu list.
+reason is one sentence that names the reader you acted on, says whether that reader is over or under the band, and cites the attempt counts you read. For a hold, name the readers and say why the settings stay. A field name, a placeholder, a menu key or a copy of these instructions is not a reason.
+prediction is one sentence giving the scores you expect next, or the effect you expect."""
+
 
 def rank(slots, state):
     predictions=[]
@@ -62,6 +97,173 @@ def clues(puzzle,audit,state,ask):
         if filled not in " ".join(audit[k]["span"].split()).lower():
             raise ValueError("Clue provenance failed")
 
+
+# [A3] the table in code: the same scores, traces and policy always give the same decision.
+def _topic(fan):
+    return fan.removesuffix("_fan")
+
+def _gap(score):
+    return max(0, BAND[0] - score, score - BAND[1])
+
+def _attempts(trace):
+    empty = sum(1 for t in trace if not t.get("guess"))
+    wrong = sum(1 for t in trace if t.get("guess") and not t.get("correct"))
+    return dict(attempts=len(trace), empty=empty, wrong=wrong)
+
+def _worst(fans, scores):
+    order = list(LIMITS)
+    return max(fans, key=lambda f: (_gap(scores[f]), abs(scores[f] - 5.5), -order.index(f)))
+
+def _legal(menu, key, value):
+    return any(type(value) is type(x) and value == x for x in menu.get(key, []))
+
+def _headline_target(state):
+    """One step toward the best measured composition, or None when already there."""
+    if state["headlines"] > BEST_HEADLINES:
+        return state["headlines"] - 1
+    if state["headlines"] < BEST_HEADLINES:
+        return state["headlines"] + 1
+    return None
+
+def rule_decision(state, scores, traces, menu):
+    """The fixed decision table, applied to one day's scores and traces.
+
+    Returns the single edit the table names, or hold. Nothing here reads a model reply,
+    so the same scores, traces and policy always produce the same decision.
+    """
+    order = list(LIMITS)
+    over = [f for f in order if scores[f] > BAND[1]]
+    under = [f for f in order if scores[f] < BAND[0]]
+    detail = {f: _attempts(traces[f]) for f in order}
+
+    def pick(control, value, line, target=None, bucket=None):
+        return dict(control=control, value=value, line=line, target=target,
+                    bucket=bucket, detail=detail)
+
+    def hold(line, target=None, bucket=None):
+        return pick("hold", None, line, target, bucket)
+
+    if not over and not under:
+        return hold(1)
+    if len(over) == 3:
+        target = _headline_target(state)
+        if target is not None and _legal(menu, "headlines", target):
+            return pick("headlines", target, 2, _worst(over, scores), "over")
+        return hold(8 if target is None else 7, _worst(over, scores), "over")
+    if len(under) == 3:
+        target = _headline_target(state)
+        if target is not None and _legal(menu, "headlines", target):
+            return pick("headlines", target, 3, _worst(under, scores), "under")
+        return hold(8 if target is None else 7, _worst(under, scores), "under")
+    if over and under:
+        low = _worst(under, scores)
+        d = detail[low]
+        if _legal(menu, "focus", _topic(low)):
+            return pick("focus", _topic(low), 4, low, "under")
+        if d["empty"] >= d["wrong"] and _legal(menu, "depth", state["depth"] + 2):
+            return pick("depth", state["depth"] + 2, 4, low, "under")
+        if _legal(menu, "direct", state["direct"] + 1):
+            return pick("direct", state["direct"] + 1, 4, low, "under")
+        if _legal(menu, "depth", state["depth"] + 2):
+            return pick("depth", state["depth"] + 2, 4, low, "under")
+        return hold(7, low, "under")
+    if over:
+        high = _worst(over, scores)
+        if state["focus"] == _topic(high):
+            if _legal(menu, "focus", "balanced"):
+                return pick("focus", "balanced", 5, high, "over")
+            return hold(7, high, "over")
+        inband = [f for f in order if f not in over]
+        low = min(inband, key=lambda f: (scores[f], order.index(f)))
+        if _legal(menu, "focus", _topic(low)):
+            return pick("focus", _topic(low), 5, high, "over")
+        return hold(5, high, "over")
+    low = _worst(under, scores)
+    d = detail[low]
+    if state["focus"] != _topic(low) and _legal(menu, "focus", _topic(low)):
+        return pick("focus", _topic(low), 6, low, "under")
+    if d["empty"] >= d["wrong"] and _legal(menu, "depth", state["depth"] + 2):
+        return pick("depth", state["depth"] + 2, 6, low, "under")
+    if _legal(menu, "direct", state["direct"] + 1):
+        return pick("direct", state["direct"] + 1, 6, low, "under")
+    return hold(7, low, "under")
+
+# [A4] reason and reply validation: accept only the table's decision, argued from the trace; one re-ask, then fall back.
+def _reason(plan, state, scores):
+    """A reason built from the rule's own decision, used when the reply cannot be accepted."""
+    order = list(LIMITS)
+    line = ", ".join(f"{f.replace('_fan', '')} {scores[f]}" for f in order)
+    target = plan["target"]
+    who = target.replace("_fan", "") if target else ""
+    d = plan["detail"].get(target, {}) if target else dict(empty=0, wrong=0)
+    if plan["control"] == "hold":
+        if plan["line"] == 1:
+            return f"{line} are all inside 5 to 6, so no setting changes."
+        if plan["line"] == 8:
+            return (f"{line} are all {plan['bucket']} the band, and the board already carries the "
+                    f"best headline count ({BEST_HEADLINES}), so the settings stay and the rates update.")
+        return (f"{line}: {who} is {plan['bucket']} the band, the setting the table names for it "
+                f"is not in the menu, so no setting changes.")
+    if plan["control"] == "headlines":
+        step = "fewer" if plan["line"] == 2 else "more"
+        return f"{line} are all {plan['bucket']} the band, so the board carries one {step} headline clue."
+    if plan["control"] == "focus" and plan["bucket"] == "over":
+        return (f"{who} is over at {scores[target]} with {d['empty']} empty and {d['wrong']} wrong "
+                f"guesses, so focus leaves its topic and goes to {plan['value']}.")
+    if plan["control"] == "focus":
+        return (f"{who} is under at {scores[target]} with {d['empty']} empty and {d['wrong']} wrong "
+                f"guesses, so focus moves to its topic and its body slots rise.")
+    return (f"{who} is {plan['bucket']} at {scores[target]} with {d['empty']} empty and {d['wrong']} "
+            f"wrong guesses, so {plan['control']} moves to {plan['value']}.")
+
+def _reason_ok(reason, plan):
+    """The reason must name the reader, its side of the band and the trace counts it read."""
+    if not isinstance(reason, str):
+        return False
+    text = " ".join(reason.split()).lower()
+    if len(text.split()) < 5:
+        return False
+    if text.strip(" .") in {"short diagnosis", "reason", "prediction", "none", "n/a", "hold"}:
+        return False
+    if re.fullmatch(r"[a-z_]+ (bucket )?(correcting|focus|links|headlines|depth|direct)?", text):
+        return False
+    if plan["control"] == "hold":
+        if not any(word in text for word in ("band", "all three", "no change", "hold")):
+            return False
+        target = plan["target"]
+        names = {target.lower(), target.replace("_fan", "").lower()} if target else set()
+        return any(name in text for name in names) or "all three" in text or "readers" in text
+    bucket = plan["bucket"]
+    if not bucket or bucket not in text:
+        return False
+    target = plan["target"]
+    names = {target.lower(), target.replace("_fan", "").lower()} if target else set()
+    if not any(name in text for name in names) and "all three" not in text:
+        return False
+    return any(ch.isdigit() for ch in text)
+
+def _accept(reply, plan, menu):
+    """Accept a reply only when it is the rule's own decision, argued from the trace."""
+    if not isinstance(reply, dict):
+        return None, "Return one JSON object."
+    key, value = reply.get("control"), reply.get("value")
+    if not isinstance(key, str) or key not in menu:
+        return None, "control must be hold or one key of the menu."
+    if not _legal(menu, key, value):
+        return None, f"value must be one of the values the menu lists for {key}."
+    if key != plan["control"] or value != plan["value"]:
+        return None, "That control and value are not the ones the decision table names for these scores."
+    reason = reply.get("reason")
+    if not _reason_ok(reason, plan):
+        return None, ("The reason must name the reader the table acts on, say whether it is over or under "
+                      "the band, and cite that reader's attempt counts. A field name or placeholder is not a reason.")
+    prediction = reply.get("prediction")
+    if not isinstance(prediction, str) or len(prediction.split()) < 4:
+        return None, "prediction must be one sentence about the next scores or the expected effect."
+    return dict(control=key, value=value, reason=" ".join(reason.split()),
+                prediction=" ".join(prediction.split())), None
+
+# [A2] reviewer payload now carries per-reader attempt counts, buckets, settings and the menu.
 def update(state,scores,traces,buckets,ask):
     after=copy.deepcopy(state)
     events={}
@@ -76,17 +278,44 @@ def update(state,scores,traces,buckets,ask):
     menu={"hold":[None],"focus":[x for x in ("balanced",*TOPICS) if x!=state["focus"]]}
     for key,lo,hi,step in [("headlines",2,6,1),("depth",6,14,2),("direct",1,3,1),("links",1,6,1)]:
         menu[key]=[x for x in (state[key]-step,state[key]+step) if lo<=x<=hi]
-    decision=ask("review",'Each fan should solve 5 or 6. Choose one exact menu edit or hold. Headlines help all, focus prioritizes topic details, links target headline-detail crossings, depth is context words, direct is clue clarity. Use outcomes only. Return {"control":"hold","value":null,"reason":"short diagnosis","prediction":"next scores or effect"}.',
-        dict(scores=dict(zip(LIMITS,scores)),events=events,updated=after,menu=menu))
-    key=decision.get("control")
-    val=decision.get("value")
-    if not isinstance(key,str) or key not in menu or not any(type(val)==type(x) and val==x for x in menu[key]):
-        return after,dict(control="hold",value=None,reason="Invalid edit declined. Updated empirical rates only.",prediction="No manual adjustment.")
-    if key!="hold":
-        after[key]=val
-    return after,{k:decision.get(k) for k in ("control","value","reason","prediction")}
+    named=dict(zip(LIMITS,scores))
+    plan=rule_decision(state,named,traces,menu)
+    payload=dict(scores=named,attempts=plan["detail"],events=events,counts=after["counts"],
+                 settings={k:state[k] for k in ("headlines","depth","direct","focus","links")},
+                 menu=menu)
+    reply=ask("review",REVIEW,copy.deepcopy(payload))
+    chosen,complaint=_accept(reply,plan,menu)
+    if chosen is None:
+        correction=REVIEW+"\nCorrection: "+complaint+" Return the four fields again."
+        reply=ask("review",correction,copy.deepcopy(payload))
+        chosen,complaint=_accept(reply,plan,menu)
+    if chosen is None:
+        chosen=dict(control=plan["control"],value=plan["value"],
+                    reason=_reason(plan,state,named),prediction="")
+        chosen["rule_fallback"]=complaint
+    if chosen["control"]!="hold":
+        after[chosen["control"]]=chosen["value"]
+    chosen["rule"]=dict(line=plan["line"],target=plan["target"],bucket=plan["bucket"],
+                        detail=plan["detail"])
+    return after,chosen
+
+# [A7] refuse to resume a folder written by a different reviewer, which would replay old rows.
+def _reviewer_guard():
+    """Refuse to resume a folder written by a different reviewer prompt.
+
+    A saved row.json is replayed without asking the model again, so a new reviewer
+    against an old folder would silently reproduce the old submission.
+    """
+    stamp = HOME / "reviewer.txt"
+    if stamp.exists() and stamp.read_text(encoding="utf8").strip() != digest(REVIEW):
+        raise ValueError("This folder was written by a different reviewer prompt. Move "
+                         + str(HOME) + " aside before rerunning, or the saved rows are replayed.")
+    if not stamp.exists():
+        stamp.parent.mkdir(parents=True, exist_ok=True)
+        stamp.write_text(digest(REVIEW) + "\n", encoding="utf8")
 
 def run(ask):
+    _reviewer_guard()
     rows=[]
     seen=set()
     state=START
@@ -103,6 +332,9 @@ def run(ask):
             puzzle,audit=grid.publish(slots,day,f"learn-{i+1}" if i<5 else f"final-{i-4}")
             clues(puzzle,audit,state,ask)
             buckets={f:{w["id"]:category(w["topic"],audit[w["id"]]["depth"],f) for w in puzzle["words"]} for f in LIMITS}
+            # [A8] record the ranker's own prediction, not only the 0.5-threshold word list.
+            rates={f:sum(state["counts"][b][0]/state["counts"][b][1] for b in mapping.values())
+                   for f,mapping in buckets.items()}
             expected={f:[k for k,b in mapping.items() if state["counts"][b][0]*2>=state["counts"][b][1]]
                       for f,mapping in buckets.items()}
             pinned(path/"forecast.json",dict(words=puzzle["words"],expected=expected,boards=len(boards)))
@@ -113,7 +345,8 @@ def run(ask):
             scores=[p["words_solved"] for p in puzzle["plays"]]
             after,review=update(state,scores,traces,buckets,ask) if i<5 else (state,dict(control="hold",value=None,reason="Frozen",prediction=""))
             row=dict(day=day,before=state,after=after,scores=scores,puzzle=puzzle,review=review,
-                     expected=expected,traces=traces,layouts=len(boards))
+                     expected=expected,predicted={f:round(v,1) for f,v in rates.items()},
+                     traces=traces,layouts=len(boards))
             if i<5:
                 alternative=min(boards,key=lambda s:rank(s,after))
                 row["alternative"]=[s.e.answer for s in alternative]
@@ -142,4 +375,3 @@ if __name__=="__main__":
     HOME.mkdir(parents=True,exist_ok=True)
     with exclusive(HOME/"lock"):
         run(Client(args.max_calls))
-

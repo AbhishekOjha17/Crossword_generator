@@ -74,13 +74,17 @@ def round_record(row, index):
         "gap": gap(row["scores"]),
         "before": row["before"],
         "after": row["after"],
-        "changed": row["before"] != row["after"],
+        # [B1] compare the five settings, not the empirical counts that always move.
+        "changed": any(row["before"][k] != row["after"][k]
+                       for k in ("headlines", "depth", "direct", "focus", "links")),
         "review": {
             key: row["review"][key]
             for key in ("control", "value", "reason", "prediction")
             if key in row["review"]
         },
         "expected": row["expected"],
+        # [B2] carry the ranker's predicted score per fan into the public record.
+        "predicted": row.get("predicted"),
         "traces": {
             persona: [
                 {

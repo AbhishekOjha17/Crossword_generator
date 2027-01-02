@@ -20,7 +20,15 @@ def save(path, data):
     path.parent.mkdir(exist_ok=True, parents=True)
     temp = path.with_suffix(".tmp")
     temp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf8")
-    temp.replace(path)
+    # [C1] retry the atomic swap when Windows or OneDrive holds the target file.
+    for attempt in range(6):
+        try:
+            temp.replace(path)
+            return
+        except PermissionError:
+            if attempt == 5:
+                raise
+            time.sleep(0.5)
 
 
 def read(path):

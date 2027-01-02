@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-3",
+  "news_date": "2027-01-01",
+  "grid": [
+    "##AFRICA#",
+    "###I#####",
+    "B##N#####",
+    "R##A###P#",
+    "OKUNDAYE#",
+    "O##C#R#R#",
+    "K##I#ESTE",
+    "###A#A#H#",
+    "#WALL####"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "row": 1,
+      "col": 3,
+      "direction": "across",
+      "answer": "AFRICA",
+      "clue": "for decider as South ___ return to happy",
+      "topic": "sports",
+      "source": {
+        "title": "England stuck on No 3 for decider as South Africa return to happy hunting ground",
+        "url": "https://www.theguardian.com/sport/2027/jan/01/england-stuck-on-no-3-for-decider-as-south-africa-return-to-happy-hunting-ground",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "2D",
+      "row": 1,
+      "col": 4,
+      "direction": "down",
+      "answer": "FINANCIAL",
+      "clue": "become accredited by the ___ Conduct Authority (FCA).",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Subsidiary of veterinary group ‘unlawfully’ collected direct debits from pet owners, legal filings set out",
+        "url": "https://www.theguardian.com/business/2027/jan/01/subsidiary-of-veterinary-group-unlawfully-collected-direct-debits-from-pet-owners-legal-filings-set-out",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "3D",
+      "row": 3,
+      "col": 1,
+      "direction": "down",
+      "answer": "BROOK",
+      "clue": "In defence of Harry ___: a wild, luminous",
+      "topic": "sports",
+      "source": {
+        "title": "In defence of Harry Brook: a wild, luminous talent trapped in cricket’s identity crisis",
+        "url": "https://www.theguardian.com/sport/2027/jan/01/in-defence-harry-brook-england-south-africa-cricket",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "4D",
+      "row": 4,
+      "col": 8,
+      "direction": "down",
+      "answer": "PERTH",
+      "clue": "New Zealand ran out in ___, they appeared props in",
+      "topic": "sports",
+      "source": {
+        "title": "New Zealand’s ‘Beige Brigade’ adding new noise to international Test cricket",
+        "url": "https://www.theguardian.com/sport/2027/jan/01/new-zealand-beige-brigade-adding-new-noise-to-international-test-cricket",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "5A",
+      "row": 5,
+      "col": 1,
+      "direction": "across",
+      "answer": "OKUNDAYE",
+      "clue": "Of course, from ___’s perspective it will always",
+      "topic": "entertainment",
+      "source": {
+        "title": "The enduring appeal of Harry Potter",
+        "url": "https://www.theguardian.com/tv-and-radio/2027/jan/01/the-enduring-appeal-of-harry-potter",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "6D",
+      "row": 5,
+      "col": 6,
+      "direction": "down",
+      "answer": "AREA",
+      "clue": "80, between the Bay ___ and Sacramento, during",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Inside the lobbying war over the US AI laws",
+        "url": "https://www.theguardian.com/technology/2027/jan/01/ai-job-lobbyists",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "7A",
+      "row": 7,
+      "col": 6,
+      "direction": "across",
+      "answer": "ESTE",
+      "clue": "album Los Lobos del ___ de Los Angeles",
+      "topic": "entertainment",
+      "source": {
+        "title": "Louie Pérez, co-founder of La Bamba hit makers Los Lobos, dies aged 73",
+        "url": "https://www.theguardian.com/music/2027/jan/01/louie-perez-la-bamba-los-lobos-dies",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "8A",
+      "row": 9,
+      "col": 2,
+      "direction": "across",
+      "answer": "WALL",
+      "clue": "landing? What City and ___ Street analysts are",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Steady growth or rough landing? What City and Wall Street analysts are predicting for 2027",
+        "url": "https://www.theguardian.com/business/2027/jan/01/city-of-london-wall-street-analysts-predictions-2027-markets-global-economy",
+        "published_date": "2027-01-01"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "AFRICA"
+        },
+        {
+          "word": "2D",
+          "guess": "FINANCIAL"
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "WALL"
+        },
+        {
+          "word": "3D",
+          "guess": "BROOK"
+        },
+        {
+          "word": "4D",
+          "guess": "PERTH"
+        },
+        {
+          "word": "7A",
+          "guess": "ESTE"
+        },
+        {
+          "word": "6D",
+          "guess": "AREA"
+        }
+      ],
+      "words_solved": 7,
+      "gave_up": false
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "AFRICA"
+        },
+        {
+          "word": "2D",
+          "guess": "FINANCIAL"
+        },
+        {
+          "word": "5A",
+          "guess": "OKUNDAYE"
+        },
+        {
+          "word": "3D",
+          "guess": "BROOK"
+        },
+        {
+          "word": "4D",
+          "guess": "BEIGE"
+        },
+        {
+          "word": "6D",
+          "guess": "AREA"
+        },
+        {
+          "word": "7A",
+          "guess": "ESTE"
+        },
+        {
+          "word": "8A",
+          "guess": "WALL"
+        }
+      ],
+      "words_solved": 7,
+      "gave_up": false
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "AFRICA"
+        },
+        {
+          "word": "2D",
+          "guess": "FINANCIAL"
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "WALL"
+        },
+        {
+          "word": "3D",
+          "guess": "BROOK"
+        },
+        {
+          "word": "4D",
+          "guess": "BEIGE"
+        },
+        {
+          "word": "6D",
+          "guess": "AREA"
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        }
+      ],
+      "words_solved": 5,
+      "gave_up": false
+    }
+  ]
+}

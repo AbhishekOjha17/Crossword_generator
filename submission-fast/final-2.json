@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-2",
+  "news_date": "2026-12-31",
+  "grid": [
+    "#########",
+    "#MADLEY##",
+    "####O####",
+    "##S#N#H##",
+    "#GOOGLE##",
+    "##U###A##",
+    "METAL#L##",
+    "R#H###T##",
+    "S##RICH##"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "row": 2,
+      "col": 2,
+      "direction": "across",
+      "answer": "MADLEY",
+      "clue": "The referee, Andy ___, deemed Mings’s first-half tackle",
+      "topic": "sports",
+      "source": {
+        "title": "Aston Villa launch appeal against Tyrone Mings’s red card in Liverpool game",
+        "url": "https://www.theguardian.com/football/2026/dec/31/aston-villa-appeal-tyrone-mings-red-card-liverpool-premier-league",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "2D",
+      "row": 2,
+      "col": 5,
+      "direction": "down",
+      "answer": "LONG",
+      "clue": "housing recession,” said Heather ___, chief economist at",
+      "topic": "current_affairs",
+      "source": {
+        "title": "US housing market is in a slump – and next year might not be much better",
+        "url": "https://www.theguardian.com/business/2026/dec/31/us-housing-market-slump",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "3D",
+      "row": 4,
+      "col": 3,
+      "direction": "down",
+      "answer": "SOUTH",
+      "clue": "___ Africa learn lessons and leave England looking",
+      "topic": "sports",
+      "source": {
+        "title": "South Africa learn lessons and leave England looking for answers before decider",
+        "url": "https://www.theguardian.com/sport/2026/dec/31/south-africa-learn-lessons-and-leave-england-looking-for-answers-before-decider",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "4D",
+      "row": 4,
+      "col": 7,
+      "direction": "down",
+      "answer": "HEALTH",
+      "clue": "bound by the World ___ Organization’s Framework Convention",
+      "topic": "current_affairs",
+      "source": {
+        "title": "The food industry needs its own tobacco moment",
+        "url": "https://www.theguardian.com/business/2026/dec/31/the-food-industry-needs-its-own-tobacco-moment",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "5A",
+      "row": 5,
+      "col": 2,
+      "direction": "across",
+      "answer": "GOOGLE",
+      "clue": "___ treated consent as a ‘speed bump’ in",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Google treated consent as a ‘speed bump’ in the AI race – a $1bn miscalculation",
+        "url": "https://www.theguardian.com/technology/2026/dec/31/google-ai-schools-consent",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "6A",
+      "row": 7,
+      "col": 1,
+      "direction": "across",
+      "answer": "METAL",
+      "clue": "between Stanley Kubrick and Full ___ Jacket writer",
+      "topic": "entertainment",
+      "source": {
+        "title": "Letters reveal feud between Stanley Kubrick and Full Metal Jacket writer",
+        "url": "https://www.theguardian.com/film/2026/dec/31/stanley-kubrick-feud-full-metal-jacket-writer-gustav-hasford-letters",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "6D",
+      "row": 7,
+      "col": 1,
+      "direction": "down",
+      "answer": "MRS",
+      "clue": "Ahangarani’s inspirational junior school teacher, ___ Shermin Sarraf.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Rehearsals for a Revolution review – powerfully personal picture of Iranian history",
+        "url": "https://www.theguardian.com/film/2026/dec/31/rehearsals-for-a-revolution-review-pegah-ahangarani-iran",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "7A",
+      "row": 9,
+      "col": 4,
+      "direction": "across",
+      "answer": "RICH",
+      "clue": "Terrified, ___ decided to warn the world about",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Our deep soul need for intimacy gets buried by AI rubble’: Andrew Garfield on cults, daddies and doomsday",
+        "url": "https://www.theguardian.com/film/2026/dec/31/andrew-garfield-simon-rich-artificial-interview-ai-sam-altman",
+        "published_date": "2026-12-31"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "MADLEY"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": "SOUTH"
+        },
+        {
+          "word": "5A",
+          "guess": "GOOGLE"
+        },
+        {
+          "word": "4D",
+          "guess": "HEALTH"
+        },
+        {
+          "word": "6A",
+          "guess": "METAL"
+        },
+        {
+          "word": "6D",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        }
+      ],
+      "words_solved": 5,
+      "gave_up": false
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "MURRAY"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": "SOUTH"
+        },
+        {
+          "word": "5A",
+          "guess": "GOOGLE"
+        },
+        {
+          "word": "4D",
+          "guess": "HEALTH"
+        },
+        {
+          "word": "6A",
+          "guess": "METAL"
+        },
+        {
+          "word": "6D",
+          "guess": "MRS"
+        },
+        {
+          "word": "7A",
+          "guess": "RICH"
+        }
+      ],
+      "words_solved": 6,
+      "gave_up": false
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "MARTIN"
+        },
+        {
+          "word": "2D",
+          "guess": "LONG"
+        },
+        {
+          "word": "5A",
+          "guess": "GOOGLE"
+        },
+        {
+          "word": "3D",
+          "guess": "SOUTH"
+        },
+        {
+          "word": "4D",
+          "guess": "HEALTH"
+        },
+        {
+          "word": "6A",
+          "guess": "METAL"
+        },
+        {
+          "word": "6D",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        }
+      ],
+      "words_solved": 5,
+      "gave_up": false
+    }
+  ]
+}

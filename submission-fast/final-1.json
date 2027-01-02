@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-1",
+  "news_date": "2026-12-30",
+  "grid": [
+    "###J####S",
+    "###I####T",
+    "###N####E",
+    "M##E####R",
+    "EFIRA#D#E",
+    "O###L#E#O",
+    "####DARYL",
+    "GUCCI#E#A",
+    "######K#B"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "row": 1,
+      "col": 4,
+      "direction": "down",
+      "answer": "JINER",
+      "clue": "However, the experienced grandmaster Zhu ___ from China defeated her",
+      "topic": "sports",
+      "source": {
+        "title": "British chess prodigy Bodhana Sivanandan, 11, breaks new ground at world final",
+        "url": "https://www.theguardian.com/sport/2026/dec/30/bodhana-sivanandan-british-chess-prodigy-world-blitz-final",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "2D",
+      "row": 1,
+      "col": 9,
+      "direction": "down",
+      "answer": "STEREOLAB",
+      "clue": "like the Mars Audiac Quintet album by ___.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Cosmic rockin’ around the Christmas tree",
+        "url": "https://www.theguardian.com/music/2026/dec/30/cosmic-rockin-around-the-christmas-tree",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "3D",
+      "row": 4,
+      "col": 1,
+      "direction": "down",
+      "answer": "MEO",
+      "clue": "has signalled its continued support of de ___.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Can Gucci boss stay on after ‘self-damaging’ comments about customers?",
+        "url": "https://www.theguardian.com/business/2026/dec/30/how-bad-business-will-gucci-boss-comments-be",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "4A",
+      "row": 5,
+      "col": 1,
+      "direction": "across",
+      "answer": "EFIRA",
+      "clue": "scared at all’: Virginie ___ on sex scenes,",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘I like taking risks. I’m not scared at all’: Virginie Efira on sex scenes, insecurity and learning Japanese",
+        "url": "https://www.theguardian.com/film/2026/dec/30/i-like-taking-risks-im-not-scared-at-all-virginie-efira-on-sex-scenes-insecurity-and-learning-japanese",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "5D",
+      "row": 5,
+      "col": 5,
+      "direction": "down",
+      "answer": "ALDI",
+      "clue": "___’s takings in run-up to Christmas flatline despite",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Aldi’s takings in run-up to Christmas flatline despite record 65m transactions",
+        "url": "https://www.theguardian.com/business/2026/dec/30/aldi-christmas-earnings-flatline-record-transactions",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "6D",
+      "row": 5,
+      "col": 7,
+      "direction": "down",
+      "answer": "DEREK",
+      "clue": "pumped at his guitar, ___ whipped out his",
+      "topic": "entertainment",
+      "source": {
+        "title": "Midwest emo, jazz manouche and innards-wobbling metal: the best old music we discovered in 2026",
+        "url": "https://www.theguardian.com/music/2026/dec/30/the-best-old-music-we-discovered-in-2026",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "7A",
+      "row": 7,
+      "col": 5,
+      "direction": "across",
+      "answer": "DARYL",
+      "clue": "“I think ___, when he played Gian the",
+      "topic": "sports",
+      "source": {
+        "title": "Gary Anderson’s vintage display sets up blockbuster clash with Ross Smith",
+        "url": "https://www.theguardian.com/sport/2026/dec/30/darts-world-championship-anderson-gurney-gilding-schindler-smith-bunting-humphries-wattimena",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "8A",
+      "row": 8,
+      "col": 1,
+      "direction": "across",
+      "answer": "GUCCI",
+      "clue": "___ battles PR disaster after boss says top",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Gucci battles PR disaster after boss says top customers ‘milked like cows’",
+        "url": "https://www.theguardian.com/business/2026/dec/30/boss-of-gucci-owner-kering-top-customers-milk-like-cows-in-leaked-video",
+        "published_date": "2026-12-30"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "JINER"
+        },
+        {
+          "word": "4A",
+          "guess": "EFIRA"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": "ALDI"
+        },
+        {
+          "word": "7A",
+          "guess": "DARYL"
+        },
+        {
+          "word": "2D",
+          "guess": "STEREOLAB"
+        },
+        {
+          "word": "6D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "GUCCI"
+        }
+      ],
+      "words_solved": 6,
+      "gave_up": false
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": "STEREOLAB"
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4A",
+          "guess": "EFIRA"
+        },
+        {
+          "word": "5D",
+          "guess": "ALDI"
+        },
+        {
+          "word": "8A",
+          "guess": "GUCCI"
+        },
+        {
+          "word": "6D",
+          "guess": "DEREK"
+        }
+      ],
+      "words_solved": 5,
+      "gave_up": false
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "YIFAN"
+        },
+        {
+          "word": "2D",
+          "guess": "STEREOLAB"
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": "MEO"
+        },
+        {
+          "word": "4A",
+          "guess": "EFIRA"
+        },
+        {
+          "word": "5D",
+          "guess": "ALDI"
+        },
+        {
+          "word": "8A",
+          "guess": "GUCCI"
+        },
+        {
+          "word": "6D",
+          "guess": ""
+        }
+      ],
+      "words_solved": 5,
+      "gave_up": false
+    }
+  ]
+}
